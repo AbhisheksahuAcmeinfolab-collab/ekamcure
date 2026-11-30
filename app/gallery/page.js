@@ -8,7 +8,7 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import img from "../../assets/recent/Gallery 1.webp";
 
 // ===== 1. FIJI FOLDER IMPORTS (../../assets/gallery/fiji/...) =====
-// Note: fiji1 aur fiji7 mein exact extension (.jpeg / .png / .jpg) check kar lena
+// Note: fiji1 aur fiji7 ki exact extension (.jpeg / .png / .jpg) folder ke hisab se check kar lein
 import fiji1 from "../../assets/gallery/fiji/Mr. Amit Kumar_.jpeg";
 import fiji2 from "../../assets/gallery/fiji/Bimla Wati.jpeg";
 import fiji3 from "../../assets/gallery/fiji/Fiji Patient.jpeg";
@@ -21,22 +21,16 @@ import fiji9 from "../../assets/gallery/fiji/Nitin Nilesh Pratap.jpeg";
 import fiji10 from "../../assets/gallery/fiji/Satish Chandra.jpeg";
 
 // ===== 2. MAURITIUS FOLDER IMPORTS (../../assets/gallery/mauritius/...) =====
-import mau1 from "../../assets/gallery/mauritius/marie-line.jpeg";
-import mau2 from "../../assets/gallery/mauritius/vedanand-prayag.jpg";
-import mau3 from "../../assets/gallery/mauritius/deepak-dhookoo.png";
-import mau4 from "../../assets/gallery/mauritius/sunilduth-putty.png";
+// Images upload karne ke baad yahan import add karein, jaise:
+// import mau1 from "../../assets/gallery/mauritius/your-file-name.jpg";
 
 // ===== 3. ZIMBABWE FOLDER IMPORTS (../../assets/gallery/zimbabwe/...) =====
-import zim1 from "../../assets/gallery/zimbabwe/zimbabwe-1.jpeg";
-import zim2 from "../../assets/gallery/zimbabwe/bhunu-letitia.jpeg";
-import zim3 from "../../assets/gallery/zimbabwe/christopher-muza.png";
-import zim4 from "../../assets/gallery/zimbabwe/shylotte-kativhu.png";
+// Images upload karne ke baad yahan import add karein, jaise:
+// import zim1 from "../../assets/gallery/zimbabwe/your-file-name.jpg";
 
-// ===== 4. OTHER INTERNATIONAL FOLDER IMPORTS (../../assets/gallery/other/...) =====
-import other1 from "../../assets/gallery/other/kamal-prakash.jpeg";
-import other2 from "../../assets/gallery/other/eugenia-bepu.jpeg";
-import other3 from "../../assets/gallery/other/abdullah-ai-mamun.webp";
-import other4 from "../../assets/gallery/other/bissun-prasad.png";
+// ===== 4. OTHER INTERNATIONAL FOLDER IMPORTS (../../assets/gallery/otherinternationalpatient/...) =====
+// Images upload karne ke baad yahan import add karein, jaise:
+// import other1 from "../../assets/gallery/otherinternationalpatient/your-file-name.jpg";
 
 const galleryByCountry = {
   fiji: [
@@ -51,24 +45,9 @@ const galleryByCountry = {
     { src: fiji9, title: "Nitin Nilesh Pratap" },
     { src: fiji10, title: "Satish Chandra" },
   ],
-  mauritius: [
-    { src: mau1, title: "Marie Line (Mauritius)" },
-    { src: mau2, title: "Mr. Vedanand Prayag" },
-    { src: mau3, title: "Deepak Dhookoo" },
-    { src: mau4, title: "Sunilduth Putty" },
-  ],
-  zimbabwe: [
-    { src: zim1, title: "Zimbabwe Patient" },
-    { src: zim2, title: "Mrs. Bhunu Letitia Tambudzai" },
-    { src: zim3, title: "Christopher Muza" },
-    { src: zim4, title: "Shylotte Kativhu" },
-  ],
-  other: [
-    { src: other1, title: "Kamal Prakash" },
-    { src: other2, title: "Eugenia Bepu" },
-    { src: other3, title: "Abdullah AI Mamun" },
-    { src: other4, title: "Bissun Prasad" },
-  ],
+  mauritius: [],
+  zimbabwe: [],
+  other: [],
 };
 
 export default function PhotoGallery() {
