@@ -4,79 +4,69 @@ import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
-// Image imports
+// Banner image
 import img from "../../assets/recent/Gallery 1.webp";
-import pic23 from "../../assets/recent/Vidya Wati.png";
-import pic21 from "../../assets/recent/Deepak Dhookoo.png";
-import pic20 from "../../assets/recent/Bissun Prasad.png";
-import pic19 from "../../assets/recent/Christopher Muza3.png";
-import pic17 from "../../assets/recent/Adbul Aziim Ramzan.png";
-import pic16 from "../../assets/recent/Satish Chandra.png";
-import pic14 from "../../assets/recent/Shylotte Kativhu2.png";
-import pic12 from "../../assets/recent/Kamurayi Mambayo.png";
-import pic11 from "../../assets/recent/Christopher Muza2.png";
-import pic10 from "../../assets/recent/Brij Lata.png";
-import pic9 from "../../assets/recent/Narendra Chand.png";
-import pic7 from "../../assets/recent/SunilDuth Putty2.png";
-import pic6 from "../../assets/recent/Junior Goredema.png";
-import pic4 from "../../assets/recent/Keshwan Prasad.png";
-import pic3 from "../../assets/recent/Abdullah AI Mamun.webp";
-import pic2 from "../../assets/recent/SunilDuth Putty3.png";
-import pic1 from "../../assets/recent/Yogita Singh.png";
 
-import g1 from "../../assets/gallery/g-1.jpeg";
-import g2 from "../../assets/gallery/g-2.jpeg";
-import g3 from "../../assets/gallery/g-3.jpeg";
-import g4 from "../../assets/gallery/g-4.jpeg";
-import g5 from "../../assets/gallery/g-5.jpeg";
-import g6 from "../../assets/gallery/g-6.jpeg";
-import g7 from "../../assets/gallery/g-7.jpeg";
-import g8 from "../../assets/gallery/g-8.jpg";
-import g9 from "../../assets/gallery/g-9.jpeg";
-import g11 from "../../assets/gallery/g-11.jpeg";
+// ===== 1. FIJI FOLDER IMPORTS (../../assets/gallery/fiji/...) =====
+import fiji1 from "../../assets/gallery/fiji/Mr. Amit Kumar_";
+import fiji2 from "../../assets/gallery/fiji/Bimla Wati.jpeg";
+import fiji3 from "../../assets/gallery/fiji/Fiji Patient.jpeg";
+import fiji4 from "../../assets/gallery/fiji/Kamal Prakash Nadi.jpeg";
+import fiji5 from "../../assets/gallery/fiji/Keshwan Prasad.jpeg";
+import fiji6 from "../../assets/gallery/fiji/Mr. Sanjeet Kumar.png";
+import fiji7 from "../../assets/gallery/fiji/Mr. Suresh Chand";
+import fiji8 from "../../assets/gallery/fiji/Narendra Chand.jpeg";
+import fiji9 from "../../assets/gallery/fiji/Nitin Nilesh Pratap.jpeg";
+import fiji10 from "../../assets/gallery/fiji/Satish Chandra.jpeg";
 
-// Country-wise divided patient data (aap apne hisab se items idhar-udhar set kar sakte hain)
+// ===== 2. MAURITIUS FOLDER IMPORTS (../../assets/gallery/mauritius/...) =====
+import mau1 from "../../assets/gallery/mauritius/marie-line.jpeg";
+import mau2 from "../../assets/gallery/mauritius/vedanand-prayag.jpg";
+import mau3 from "../../assets/gallery/mauritius/deepak-dhookoo.png";
+import mau4 from "../../assets/gallery/mauritius/sunilduth-putty.png";
+
+// ===== 3. ZIMBABWE FOLDER IMPORTS (../../assets/gallery/zimbabwe/...) =====
+import zim1 from "../../assets/gallery/zimbabwe/zimbabwe-1.jpeg";
+import zim2 from "../../assets/gallery/zimbabwe/bhunu-letitia.jpeg";
+import zim3 from "../../assets/gallery/zimbabwe/christopher-muza.png";
+import zim4 from "../../assets/gallery/zimbabwe/shylotte-kativhu.png";
+
+// ===== 4. OTHER INTERNATIONAL FOLDER IMPORTS (../../assets/gallery/other/...) =====
+import other1 from "../../assets/gallery/other/kamal-prakash.jpeg";
+import other2 from "../../assets/gallery/other/eugenia-bepu.jpeg";
+import other3 from "../../assets/gallery/other/abdullah-ai-mamun.webp";
+import other4 from "../../assets/gallery/other/bissun-prasad.png";
+
 const galleryByCountry = {
   fiji: [
-    { src: g4, title: "Fiji Patient" },
-    { src: g7, title: "Amit Kumar (Fiji)" },
-    { src: pic4, title: "Keshwan Prasad" },
-    { src: pic1, title: "Yogita Singh" },
-    { src: pic10, title: "Brij Lata" },
-    { src: pic9, title: "Narendra Chand" },
-    { src: pic23, title: "Vidya Wati" },
+    { src: fiji1, title: "Fiji Patient" },
+    { src: fiji2, title: "Amit Kumar (Fiji)" },
+    { src: fiji3, title: "Keshwan Prasad" },
+    { src: fiji4, title: "Yogita Singh" },
   ],
   mauritius: [
-    { src: g1, title: "Marie Line (Mauritius)" },
-    { src: g8, title: "Mr. Vedanand Prayag" },
-    { src: pic21, title: "Deepak Dhookoo" },
-    { src: pic7, title: "Sunilduth Putty" },
-    { src: pic2, title: "SunilDuth Putty" },
+    { src: mau1, title: "Marie Line (Mauritius)" },
+    { src: mau2, title: "Mr. Vedanand Prayag" },
+    { src: mau3, title: "Deepak Dhookoo" },
+    { src: mau4, title: "Sunilduth Putty" },
   ],
   zimbabwe: [
-    { src: g2, title: "Zimbabwe Patient" },
-    { src: g6, title: "Mrs. Bhunu Letitia Tambudzai" },
-    { src: pic19, title: "Christopher Muza" },
-    { src: pic14, title: "Shylotte Kativhu" },
-    { src: pic12, title: "Kamurayi Mambayo" },
-    { src: pic6, title: "Junior Goredema" },
+    { src: zim1, title: "Zimbabwe Patient" },
+    { src: zim2, title: "Mrs. Bhunu Letitia Tambudzai" },
+    { src: zim3, title: "Christopher Muza" },
+    { src: zim4, title: "Shylotte Kativhu" },
   ],
   other: [
-    { src: g3, title: "Kamal Prakash" },
-    { src: g5, title: "Eugenia Bepu" },
-    { src: g9, title: "Patient Dubey" },
-    { src: g11, title: "Florence" },
-    { src: pic20, title: "Bissun Prasad" },
-    { src: pic17, title: "Adbul Aziim Ramzan" },
-    { src: pic16, title: "Satish Chandra" },
-    { src: pic3, title: "Abdullah AI Mamun" },
+    { src: other1, title: "Kamal Prakash" },
+    { src: other2, title: "Eugenia Bepu" },
+    { src: other3, title: "Abdullah AI Mamun" },
+    { src: other4, title: "Bissun Prasad" },
   ],
 };
 
 export default function PhotoGallery() {
   const [selectedIndex, setSelectedIndex] = useState(null);
 
-  // Combined flat list for smooth Prev / Next navigation in Lightbox
   const allImages = useMemo(
     () => [
       ...galleryByCountry.fiji,
@@ -97,7 +87,6 @@ export default function PhotoGallery() {
     setSelectedIndex((prev) => (prev === allImages.length - 1 ? 0 : prev + 1));
   }, [selectedIndex, allImages.length]);
 
-  // Keyboard navigation handler (Left, Right, Escape)
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (selectedIndex === null) return;
@@ -229,7 +218,6 @@ export default function PhotoGallery() {
             onClick={() => setSelectedIndex(null)}
             className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 md:p-8"
           >
-            {/* Close Button */}
             <button
               onClick={() => setSelectedIndex(null)}
               className="absolute top-5 right-5 z-50 p-2.5 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 rounded-full transition-colors"
@@ -238,7 +226,6 @@ export default function PhotoGallery() {
               <X className="w-6 h-6" />
             </button>
 
-            {/* Previous Button */}
             <button
               onClick={(e) => {
                 e.stopPropagation();
@@ -250,7 +237,6 @@ export default function PhotoGallery() {
               <ChevronLeft className="w-6 h-6 md:w-8 md:h-8" />
             </button>
 
-            {/* Next Button */}
             <button
               onClick={(e) => {
                 e.stopPropagation();
@@ -262,7 +248,6 @@ export default function PhotoGallery() {
               <ChevronRight className="w-6 h-6 md:w-8 md:h-8" />
             </button>
 
-            {/* Image Container */}
             <div
               onClick={(e) => e.stopPropagation()}
               className="relative max-w-5xl max-h-[85vh] w-full h-full flex flex-col items-center justify-center"
@@ -284,7 +269,6 @@ export default function PhotoGallery() {
                 />
               </motion.div>
 
-              {/* Title & Counter */}
               <div className="mt-4 text-center">
                 <p className="text-white text-base md:text-lg font-medium">
                   {allImages[selectedIndex].title}
