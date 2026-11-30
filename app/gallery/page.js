@@ -8,13 +8,14 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import img from "../../assets/recent/Gallery 1.webp";
 
 // ===== 1. FIJI FOLDER IMPORTS (../../assets/gallery/fiji/...) =====
-import fiji1 from "../../assets/gallery/fiji/Mr. Amit Kumar_";
+// Note: fiji1 aur fiji7 mein exact extension (.jpeg / .png / .jpg) check kar lena
+import fiji1 from "../../assets/gallery/fiji/Mr. Amit Kumar_.jpeg";
 import fiji2 from "../../assets/gallery/fiji/Bimla Wati.jpeg";
 import fiji3 from "../../assets/gallery/fiji/Fiji Patient.jpeg";
 import fiji4 from "../../assets/gallery/fiji/Kamal Prakash Nadi.jpeg";
 import fiji5 from "../../assets/gallery/fiji/Keshwan Prasad.jpeg";
 import fiji6 from "../../assets/gallery/fiji/Mr. Sanjeet Kumar.png";
-import fiji7 from "../../assets/gallery/fiji/Mr. Suresh Chand";
+import fiji7 from "../../assets/gallery/fiji/Mr. Suresh Chand.jpeg";
 import fiji8 from "../../assets/gallery/fiji/Narendra Chand.jpeg";
 import fiji9 from "../../assets/gallery/fiji/Nitin Nilesh Pratap.jpeg";
 import fiji10 from "../../assets/gallery/fiji/Satish Chandra.jpeg";
@@ -40,16 +41,15 @@ import other4 from "../../assets/gallery/other/bissun-prasad.png";
 const galleryByCountry = {
   fiji: [
     { src: fiji1, title: "Mr. Amit Kumar" },
-    { src: fiji2, title: "Bimla Wati },
+    { src: fiji2, title: "Bimla Wati" },
     { src: fiji3, title: "Fiji Patient" },
     { src: fiji4, title: "Kamal Prakash Nadi" },
     { src: fiji5, title: "Keshwan Prasad" },
     { src: fiji6, title: "Mr. Sanjeet Kumar" },
     { src: fiji7, title: "Mr. Suresh Chand" },
-    { src: fiji8, title: "Narendra Chand.jpeg" },
-    { src: fiji9, title: "Nitin Nilesh Pratap.jpeg" },
-    { src: fiji10, title: "Satish Chandra.jpeg" },
-    
+    { src: fiji8, title: "Narendra Chand" },
+    { src: fiji9, title: "Nitin Nilesh Pratap" },
+    { src: fiji10, title: "Satish Chandra" },
   ],
   mauritius: [
     { src: mau1, title: "Marie Line (Mauritius)" },
