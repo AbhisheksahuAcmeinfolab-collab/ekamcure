@@ -39,10 +39,17 @@ import other4 from "../../assets/gallery/other/bissun-prasad.png";
 
 const galleryByCountry = {
   fiji: [
-    { src: fiji1, title: "Fiji Patient" },
-    { src: fiji2, title: "Amit Kumar (Fiji)" },
-    { src: fiji3, title: "Keshwan Prasad" },
-    { src: fiji4, title: "Yogita Singh" },
+    { src: fiji1, title: "Mr. Amit Kumar" },
+    { src: fiji2, title: "Bimla Wati },
+    { src: fiji3, title: "Fiji Patient" },
+    { src: fiji4, title: "Kamal Prakash Nadi" },
+    { src: fiji5, title: "Keshwan Prasad" },
+    { src: fiji6, title: "Mr. Sanjeet Kumar" },
+    { src: fiji7, title: "Mr. Suresh Chand" },
+    { src: fiji8, title: "Narendra Chand.jpeg" },
+    { src: fiji9, title: "Nitin Nilesh Pratap.jpeg" },
+    { src: fiji10, title: "Satish Chandra.jpeg" },
+    
   ],
   mauritius: [
     { src: mau1, title: "Marie Line (Mauritius)" },
