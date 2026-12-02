@@ -40,8 +40,6 @@ import zimPatient2 from "../../assets/gallery/zimbabwe/Mr. Patient (2).png";
 import zimPatient1 from "../../assets/gallery/zimbabwe/Mr. Patient.png";
 import zimBhunuLetitia from "../../assets/gallery/zimbabwe/Mrs. Bhunu Letitia Tambudzai.png";
 import zimEugenia from "../../assets/gallery/zimbabwe/Mrs. Eugenia.png";
-// Note: Agar zimbabwe folder mein file ka naam alag hai (jaise Mrs. Shylotte.png), toh exact naam likh kar uncomment kar dein:
-// import zimShylotte from "../../assets/gallery/zimbabwe/Mrs. Shylotte's.png";
 import zimPatientCard2 from "../../assets/gallery/zimbabwe/Zimbabwe Patient (2).png";
 import zimPatientCard1 from "../../assets/gallery/zimbabwe/Zimbabwe Patient.png";
 
@@ -83,7 +81,6 @@ const GALLERY_DATA = {
     { src: zimPatient1, title: "Zimbabwe Patient", country: "Zimbabwe" },
     { src: zimBhunuLetitia, title: "Mrs. Bhunu Letitia Tambudzai", country: "Zimbabwe" },
     { src: zimEugenia, title: "Mrs. Eugenia", country: "Zimbabwe" },
-    // { src: zimShylotte, title: "Mrs. Shylotte", country: "Zimbabwe" },
     { src: zimPatientCard2, title: "Zimbabwe Patient", country: "Zimbabwe" },
     { src: zimPatientCard1, title: "Zimbabwe Patient", country: "Zimbabwe" },
   ],
