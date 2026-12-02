@@ -10,12 +10,10 @@ import pic2 from "../../assets/recent/Christopher Muza3.png";
 import pic3 from "../../assets/recent/Keshwan Prasad.png";
 import pic4 from "../../assets/recent/SunilDuth Putty2.png";
 import pic5 from "../../assets/recent/Yogita Singh.png";
-import pic6 from "../../assets/recent/Vidya Wati.png";
 import pic8 from "../../assets/recent/Junior Goredema.png";
 import pic9 from "../../assets/recent/Narendra Chand.png";
 import pic10 from "../../assets/recent/Brij Lata.png";
 import pic12 from "../../assets/recent/Kamurayi Mambayo.png";
-// import pic15 from "../../assets/recent/Patient(9).png";
 import pic16 from "../../assets/recent/Satish Chandra.png";
 import pic17 from "../../assets/recent/Adbul Aziim Ramzan.png";
 import pic20 from "../../assets/recent/Bissun Prasad.png";
@@ -69,15 +67,6 @@ const patients = [
     type: "image",
   },
   {
-    name: "Vidya Wati",
-    country: "Fiji",
-    treatment: "Eye",
-    hospital: "The Sight Avenue",
-    location: "New Delhi",
-    media: pic6,
-    type: "image",
-  },
-   {
     name: "Junior Goredema",
     country: "Zimbabwe",
     treatment: "Eye",
@@ -164,36 +153,23 @@ export default function Gallery() {
   const [current, setCurrent] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
-  // Auto-slide every 5 seconds
-useEffect(() => {
-  if (isPaused) return; // ⛔ STOP auto-slide when paused true
-
-  const timer = setInterval(() => {
-    setCurrent((prev) => (prev + 1) % Math.ceil(patients.length / 2));
-  }, 3000);
-
-  return () => clearInterval(timer);
-}, [isPaused]);
-
-
   const slides = [];
   for (let i = 0; i < patients.length; i += 2) {
     slides.push(patients.slice(i, i + 2));
   }
 
-  const handleSlideClick = () => {
-    setIsPaused(!isPaused); // toggle pause/play
-  };
+  useEffect(() => {
+    if (isPaused || slides.length === 0) return;
 
-  const variants = {
-    animate: {
-      x: isPaused ? 0 : "-100%",
-      transition: {
-        duration: 5,
-        ease: "linear",
-        repeat: isPaused ? 0 : Infinity,
-      },
-    },
+    const timer = setInterval(() => {
+      setCurrent((prev) => (prev + 1) % slides.length);
+    }, 3000);
+
+    return () => clearInterval(timer);
+  }, [isPaused, slides.length]);
+
+  const handleSlideClick = () => {
+    setIsPaused((prev) => !prev);
   };
 
   return (
@@ -224,66 +200,63 @@ useEffect(() => {
           </p>
         </div>
 
-        {/* Slider Container */}
-        {/* desktop */}
-        <div className="relative text-justify mx-auto hidden md:flex flex flex-col items-center gap-8">
+        {/* DESKTOP SLIDER */}
+        <div className="relative text-justify mx-auto hidden md:flex flex-col items-center gap-8">
           <AnimatePresence mode="wait">
-            <motion.div
-              key={current}
-              initial={{ x: "100%", opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              exit={{ x: "-100%", opacity: 0 }}
-              transition={{ duration: 0.6, ease: "easeInOut" }}
-              className="grid grid-row-1 sm:grid-row-2 gap-10 cursor-pointer"
-              variants={variants}
-              onClick={handleSlideClick}
-            >
-              {slides[current].map((p, index) => (
-                <div
-                  key={index}
-                  className="bg-white border-2 border-blue-900 rounded-2xl shadow-md relative flex flex-col
-                md:flex-row md:w-[570px] mx-auto"
-                >
+            {slides[current] && (
+              <motion.div
+                key={current}
+                initial={{ x: "100%", opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                exit={{ x: "-100%", opacity: 0 }}
+                transition={{ duration: 0.6, ease: "easeInOut" }}
+                className="grid grid-cols-1 gap-10 cursor-pointer"
+                onClick={handleSlideClick}
+              >
+                {slides[current].map((p, index) => (
                   <div
-                    className="bg-white dark:text-black  border-blue-900 rounded-2xl h-[270px]
-                    p-6 md:p-8 shadow-md lg:w-5xl md:w-[70%] relative z-20 font-karla text-[17px]"
+                    key={index}
+                    className="bg-white border-2 border-blue-900 rounded-2xl shadow-md relative flex flex-col md:flex-row md:w-[570px] mx-auto"
                   >
-                    <h3 className="text-xl md:text-2xl font-semibold mb-3 text-blue-900">
-                      {p.name}
-                    </h3>
-                    <ul className="text-gray-700 text-sm md:text-base space-y-1">
-                      <li>
-                        <strong>Native Country:</strong> {p.country}
-                      </li>
-                      <li>
-                        <strong>Treatment:</strong> {p.treatment}
-                      </li>
-                      <li>
-                        <strong>Hospital:</strong> {p.hospital}
-                      </li>
-                      <li>
-                        <strong>Location:</strong> {p.location}
-                      </li>
-                    </ul>
-                  </div>
-                  <div
-                    className={`md:absolute md:top-1/2 md:-translate-y-1/2
-                index % 2 === 0 ? lg:right-[-200px] md:right-[-50px]
-                w-[230px] sm:w-[260px] md:w-[280px] mt-6 md:mt-0 bg-white border-2 border-blue-900
-                rounded-xl overflow-hidden shadow-lg z-20`}
-                  >
-                    <div className="relative w-full h-50">
-                      <Image
-                        src={p.media}
-                        alt={p.name}
-                        fill
-                        className="object-cover w-full h-auto scale-75"
-                      />
+                    <div className="bg-white dark:text-black border-blue-900 rounded-2xl h-[270px] p-6 md:p-8 shadow-md lg:w-5xl md:w-[70%] relative z-20 font-karla text-[17px]">
+                      <h3 className="text-xl md:text-2xl font-semibold mb-3 text-blue-900">
+                        {p.name}
+                      </h3>
+                      <ul className="text-gray-700 text-sm md:text-base space-y-1">
+                        <li>
+                          <strong>Native Country:</strong> {p.country}
+                        </li>
+                        <li>
+                          <strong>Treatment:</strong> {p.treatment}
+                        </li>
+                        <li>
+                          <strong>Hospital:</strong> {p.hospital}
+                        </li>
+                        <li>
+                          <strong>Location:</strong> {p.location}
+                        </li>
+                      </ul>
+                    </div>
+                    <div
+                      className={`md:absolute md:top-1/2 md:-translate-y-1/2 ${
+                        index % 2 === 0
+                          ? "lg:right-[-200px] md:right-[-50px]"
+                          : "lg:right-[-200px] md:right-[-50px]"
+                      } w-[230px] sm:w-[260px] md:w-[280px] mt-6 md:mt-0 bg-white border-2 border-blue-900 rounded-xl overflow-hidden shadow-lg z-20`}
+                    >
+                      <div className="relative w-full h-50">
+                        <Image
+                          src={p.media}
+                          alt={p.name}
+                          fill
+                          className="object-cover w-full h-auto scale-75"
+                        />
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
-            </motion.div>
+                ))}
+              </motion.div>
+            )}
           </AnimatePresence>
 
           {/* Pagination Dots */}
@@ -291,7 +264,9 @@ useEffect(() => {
             {slides.map((_, idx) => (
               <button
                 key={idx}
+                type="button"
                 onClick={() => setCurrent(idx)}
+                aria-label={`Go to slide ${idx + 1}`}
                 className={`w-3 h-3 rounded-full transition-all ${
                   idx === current ? "bg-blue-900 w-5" : "bg-gray-400"
                 }`}
@@ -303,60 +278,54 @@ useEffect(() => {
         {/* MOBILE VIEW */}
         <div className="relative flex md:hidden w-full flex-col mx-auto justify-center">
           <AnimatePresence mode="wait">
-            <motion.div
-              key={current}
-              initial={{ x: "100%", opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              exit={{ x: "-100%", opacity: 0 }}
-              transition={{ duration: 0.6, ease: "easeInOut" }}
-              className="grid grid-row-1 sm:grid-row-2 gap-10"
-              variants={variants}
-              onClick={handleSlideClick}
-            >
-              {slides[current].map((p, index) => (
-                <div
-                  key={index}
-                  className="relative flex md:hidden w-full justify-center -ml-12 w-[570px]"
-                >
+            {slides[current] && (
+              <motion.div
+                key={current}
+                initial={{ x: "100%", opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                exit={{ x: "-100%", opacity: 0 }}
+                transition={{ duration: 0.6, ease: "easeInOut" }}
+                className="grid grid-cols-1 gap-10"
+                onClick={handleSlideClick}
+              >
+                {slides[current].map((p, index) => (
                   <div
-                    className="bg-white dark:text-black border-2 border-blue-900 rounded-2xl
-                p-6 shadow-md w-[60%] relative z-10"
+                    key={index}
+                    className="relative flex md:hidden w-full justify-center -ml-12 w-[570px]"
                   >
-                    <h3 className="text-xl md:text-2xl font-semibold mb-3 text-blue-900">
-                      {p.name}
-                    </h3>
-                    <ul className="text-gray-700 text-sm md:text-base space-y-1">
-                      <li>
-                        <strong>Native Country:</strong> {p.country}
-                      </li>
-                      <li>
-                        <strong>Treatment:</strong> {p.treatment}
-                      </li>
-                      <li>
-                        <strong>Hospital:</strong> {p.hospital}
-                      </li>
-                      <li>
-                        <strong>Location:</strong> {p.location}
-                      </li>
-                    </ul>
-                  </div>
-                  <div
-                    className={`absolute top-1/2 right-[-14px] -translate-y-1/2
-                w-[130px] sm:w-[100px] bg-white border-2 border-blue-900
-                rounded-xl overflow-hidden shadow-lg z-10`}
-                  >
-                    <div className="relative w-full h-35">
-                      <Image
-                        src={p.media}
-                        alt={p.name}
-                        fill
-                        className="object-cover w-full h-40 scale-75"
-                      />
+                    <div className="bg-white dark:text-black border-2 border-blue-900 rounded-2xl p-6 shadow-md w-[60%] relative z-10">
+                      <h3 className="text-xl md:text-2xl font-semibold mb-3 text-blue-900">
+                        {p.name}
+                      </h3>
+                      <ul className="text-gray-700 text-sm md:text-base space-y-1">
+                        <li>
+                          <strong>Native Country:</strong> {p.country}
+                        </li>
+                        <li>
+                          <strong>Treatment:</strong> {p.treatment}
+                        </li>
+                        <li>
+                          <strong>Hospital:</strong> {p.hospital}
+                        </li>
+                        <li>
+                          <strong>Location:</strong> {p.location}
+                        </li>
+                      </ul>
+                    </div>
+                    <div className="absolute top-1/2 right-[-14px] -translate-y-1/2 w-[130px] sm:w-[100px] bg-white border-2 border-blue-900 rounded-xl overflow-hidden shadow-lg z-10">
+                      <div className="relative w-full h-35">
+                        <Image
+                          src={p.media}
+                          alt={p.name}
+                          fill
+                          className="object-cover w-full h-40 scale-75"
+                        />
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
-            </motion.div>
+                ))}
+              </motion.div>
+            )}
           </AnimatePresence>
 
           {/* Pagination Dots */}
@@ -364,7 +333,9 @@ useEffect(() => {
             {slides.map((_, idx) => (
               <button
                 key={idx}
+                type="button"
                 onClick={() => setCurrent(idx)}
+                aria-label={`Go to slide ${idx + 1}`}
                 className={`w-3 h-3 rounded-full transition-all ${
                   idx === current ? "bg-blue-900 w-5" : "bg-gray-400"
                 }`}
@@ -376,5 +347,3 @@ useEffect(() => {
     </>
   );
 }
-
-
