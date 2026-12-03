@@ -44,8 +44,7 @@ import zimPatientCard2 from "../../assets/gallery/zimbabwe/Zimbabwe Patient (2).
 import zimPatientCard1 from "../../assets/gallery/zimbabwe/Zimbabwe Patient.png";
 
 // ===== 4. OTHER INTERNATIONAL FOLDER IMPORTS (../../assets/gallery/otherinternationalpatient/...) =====
-// Jab otherinternationalpatient folder mein .png files upload karein, tab yahan import add karein:
-// import otherSample from "../../assets/gallery/otherinternationalpatient/Sample Name.png";
+import otherSample from "../../assets/gallery/otherinternationalpatient/Bangladesh Patient.png";
 
 const GALLERY_DATA = {
   fiji: [
@@ -84,7 +83,9 @@ const GALLERY_DATA = {
     { src: zimPatientCard2, title: "Zimbabwe Patient", country: "Zimbabwe" },
     { src: zimPatientCard1, title: "Zimbabwe Patient", country: "Zimbabwe" },
   ],
-  other: [],
+  other: [
+    { src: otherSample, title: "International Patient", country: "Other International" },
+  ],
 };
 
 const FILTER_TABS = [
@@ -110,21 +111,6 @@ export default function PhotoGallery() {
     }
     return GALLERY_DATA[activeFilter] || [];
   }, [activeFilter]);
-
-  const counts = useMemo(
-    () => ({
-      all:
-        GALLERY_DATA.fiji.length +
-        GALLERY_DATA.mauritius.length +
-        GALLERY_DATA.zimbabwe.length +
-        GALLERY_DATA.other.length,
-      fiji: GALLERY_DATA.fiji.length,
-      mauritius: GALLERY_DATA.mauritius.length,
-      zimbabwe: GALLERY_DATA.zimbabwe.length,
-      other: GALLERY_DATA.other.length,
-    }),
-    []
-  );
 
   const handleFilterChange = (key) => {
     setActiveFilter(key);
@@ -203,15 +189,6 @@ export default function PhotoGallery() {
                   }`}
                 >
                   <span>{tab.label}</span>
-                  <span
-                    className={`text-[11px] px-2 py-0.5 rounded-full font-bold ${
-                      isActive
-                        ? "bg-white/20 text-white"
-                        : "bg-[#EEF3FA] text-[#1B4F9C]"
-                    }`}
-                  >
-                    {counts[tab.key]}
-                  </span>
                 </button>
               );
             })}
@@ -248,9 +225,6 @@ export default function PhotoGallery() {
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#053161]/85 backdrop-blur-xs text-white text-[11px] font-medium tracking-wide">
-                      {item.country}
-                    </span>
                   </div>
                   <div className="p-4 bg-white border-t border-gray-100">
                     <p className="text-[#053161] font-semibold text-sm line-clamp-1 text-center">
