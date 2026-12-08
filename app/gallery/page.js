@@ -29,6 +29,7 @@ import mauSunilduthPutty from "../../assets/gallery/mauritius/Mr. Sunilduth Putt
 import mauSunilduttPutty from "../../assets/gallery/mauritius/Mr. Sunildutt Putty.png";
 import mauVedanandPrayag from "../../assets/gallery/mauritius/Mr. Vedanand Prayag.png";
 import mauSoonitaGoorbin from "../../assets/gallery/mauritius/Ms. Soonita Goorbin.png";
+import mauAnandKumarChinia from "../../assets/gallery/mauritius/Mr. Anand Kumar Chinia.png";
 
 // ===== 3. ZIMBABWE FOLDER IMPORTS (../../assets/gallery/zimbabwe/...) =====
 import zimFlorence from "../../assets/gallery/zimbabwe/Florence.png";
@@ -42,6 +43,9 @@ import zimBhunuLetitia from "../../assets/gallery/zimbabwe/Mrs. Bhunu Letitia Ta
 import zimEugenia from "../../assets/gallery/zimbabwe/Mrs. Eugenia.png";
 import zimPatientCard2 from "../../assets/gallery/zimbabwe/Zimbabwe Patient (2).png";
 import zimPatientCard1 from "../../assets/gallery/zimbabwe/Zimbabwe Patient.png";
+import zimEmanuelNyanyiwa from "../../assets/gallery/zimbabwe/Mr. Emanuel Nyanyiwa.png";
+import zimEstherMazando from "../../assets/gallery/zimbabwe/Mr. Esther Mazando.png";
+import zimShingiChinove from "../../assets/gallery/zimbabwe/Mr. Shingi Chinove.png";
 
 // ===== 4. OTHER INTERNATIONAL FOLDER IMPORTS (../../assets/gallery/otherinternationalpatient/...) =====
 import otherSample from "../../assets/gallery/otherinternationalpatient/Bangladesh Patient.png";
@@ -69,6 +73,7 @@ const GALLERY_DATA = {
     { src: mauSunilduttPutty, title: "Mr. Sunildutt Putty", country: "Mauritius" },
     { src: mauVedanandPrayag, title: "Mr. Vedanand Prayag", country: "Mauritius" },
     { src: mauSoonitaGoorbin, title: "Ms. Soonita Goorbin", country: "Mauritius" },
+    { src: mauAnandKumarChinia, title: "Mr. Anand Kumar Chinia", country: "Mauritius" },
   ],
   zimbabwe: [
     { src: zimFlorence, title: "Florence", country: "Zimbabwe" },
@@ -82,6 +87,9 @@ const GALLERY_DATA = {
     { src: zimEugenia, title: "Mrs. Eugenia", country: "Zimbabwe" },
     { src: zimPatientCard2, title: "Zimbabwe Patient", country: "Zimbabwe" },
     { src: zimPatientCard1, title: "Zimbabwe Patient", country: "Zimbabwe" },
+    { src: zimEmanuelNyanyiwa, title: "Mr. Emanuel Nyanyiwa", country: "Zimbabwe" },
+    { src: zimEstherMazando, title: "Mr. Esther Mazando", country: "Zimbabwe" },
+    { src: zimShingiChinove, title: "Mr. Shingi Chinove", country: "Zimbabwe" },
   ],
   other: [
     { src: otherSample, title: "International Patient", country: "Other International" },
