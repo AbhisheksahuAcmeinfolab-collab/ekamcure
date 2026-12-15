@@ -8,88 +8,88 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import img from "../../assets/recent/Gallery 1.webp";
 
 // ===== 1. FIJI FOLDER IMPORTS (../../assets/gallery/fiji/...) =====
-import fijiAmitKumar from "../../assets/gallery/fiji/Mr. Amit Kumar.png";
-import fijiBimlaWati from "../../assets/gallery/fiji/Mrs. Bimla Wati.png";
-import fijiPatient from "../../assets/gallery/fiji/Mr. Patient Fiji.png";
-import fijiKamalPrakash from "../../assets/gallery/fiji/Mr. kamal Prakash Nadi.png";
-import fijiKeshwanPrasad from "../../assets/gallery/fiji/Mr. Keshwan Prasad.png";
-import fijiSanjeetKumar from "../../assets/gallery/fiji/Mr. Sanjeet Kumar.png";
-import fijiSureshChand from "../../assets/gallery/fiji/Mr. Suresh Chand.png";
-import fijiNarendraChandra from "../../assets/gallery/fiji/Mr. Narendra Chandra.png";
 import fijiNitinPratap from "../../assets/gallery/fiji/Mr. Nitin Nilash Pratap.png";
+import fijiSanjeetKumar from "../../assets/gallery/fiji/Mr. Sanjeet Kumar.png";
+import fijiBimlaWati from "../../assets/gallery/fiji/Mrs. Bimla Wati.png";
+import fijiAmitKumar from "../../assets/gallery/fiji/Mr. Amit Kumar.png";
+import fijiKeshwanPrasad from "../../assets/gallery/fiji/Mr. Keshwan Prasad.png";
+import fijiKamalPrakash from "../../assets/gallery/fiji/Mr. kamal Prakash Nadi.png";
+import fijiNarendraChandra from "../../assets/gallery/fiji/Mr. Narendra Chandra.png";
+import fijiPatient from "../../assets/gallery/fiji/Mr. Patient Fiji.png";
 import fijiSatishChandra from "../../assets/gallery/fiji/Mr. Satish Chandra.png";
+import fijiSureshChand from "../../assets/gallery/fiji/Mr. Suresh Chand.png";
+
 
 // ===== 2. MAURITIUS FOLDER IMPORTS (../../assets/gallery/mauritius/...) =====
-import mauAziimRamzan from "../../assets/gallery/mauritius/Mr. Aziim Ramzan.png";
-import mauPatient2 from "../../assets/gallery/mauritius/Mr. Mauritius (2).png";
-import mauPatient1 from "../../assets/gallery/mauritius/Mr. Mauritius.png";
+import mauAnandKumarChinia from "../../assets/gallery/mauritius/Mr. Anand Kumar Chinia.png";
 import mauPravinBagumbur from "../../assets/gallery/mauritius/Mr. PRAVIN BAGUMBUR.png";
 import mauRobinBobulal from "../../assets/gallery/mauritius/Mr. Robin Bobulal.png";
-import mauSunilduthPutty from "../../assets/gallery/mauritius/Mr. Sunilduth Putty.png";
-import mauSunilduttPutty from "../../assets/gallery/mauritius/Mr. Sunildutt Putty.png";
-import mauVedanandPrayag from "../../assets/gallery/mauritius/Mr. Vedanand Prayag.png";
 import mauSoonitaGoorbin from "../../assets/gallery/mauritius/Ms. Soonita Goorbin.png";
-import mauAnandKumarChinia from "../../assets/gallery/mauritius/Mr. Anand Kumar Chinia.png";
+import mauPatient2 from "../../assets/gallery/mauritius/Mr. Mauritius (2).png";
+import mauPatient1 from "../../assets/gallery/mauritius/Mr. Mauritius.png";
+import mauAziimRamzan from "../../assets/gallery/mauritius/Mr. Aziim Ramzan.png";
+import mauVedanandPrayag from "../../assets/gallery/mauritius/Mr. Vedanand Prayag.png";
+import mauSunilduthPutty from "../../assets/gallery/mauritius/Mr. Sunilduth Putty.png";
+
 
 // ===== 3. ZIMBABWE FOLDER IMPORTS (../../assets/gallery/zimbabwe/...) =====
-import zimFlorence from "../../assets/gallery/zimbabwe/Florence.png";
 import zimMasterKyire from "../../assets/gallery/zimbabwe/Master Kyire.png";
-import zimChristopherMuza from "../../assets/gallery/zimbabwe/Mr. Christopher Muza.png";
-import zimDennisGoredema from "../../assets/gallery/zimbabwe/Mr. Dennis Goredema.png";
-import zimKamurayiMambayo from "../../assets/gallery/zimbabwe/Mr. Kamurayi Mambayo.png";
-import zimPatient2 from "../../assets/gallery/zimbabwe/Mr. Patient (2).png";
-import zimPatient1 from "../../assets/gallery/zimbabwe/Mr. Patient.png";
-import zimBhunuLetitia from "../../assets/gallery/zimbabwe/Mrs. Bhunu Letitia Tambudzai.png";
-import zimEugenia from "../../assets/gallery/zimbabwe/Mrs. Eugenia.png";
 import zimPatientCard2 from "../../assets/gallery/zimbabwe/Zimbabwe Patient (2).png";
 import zimPatientCard1 from "../../assets/gallery/zimbabwe/Zimbabwe Patient.png";
 import zimEmanuelNyanyiwa from "../../assets/gallery/zimbabwe/Mr. Emanuel Nyanyiwa.png";
 import zimEstherMazando from "../../assets/gallery/zimbabwe/Mr. Esther Mazando.png";
 import zimShingiChinove from "../../assets/gallery/zimbabwe/Mr. Shingi Chinove.png";
+import zimKamurayiMambayo from "../../assets/gallery/zimbabwe/Mr. Kamurayi Mambayo.png";
+import zimFlorence from "../../assets/gallery/zimbabwe/Florence.png";
+import zimPatient1 from "../../assets/gallery/zimbabwe/Mr. Patient.png";
+import zimPatient2 from "../../assets/gallery/zimbabwe/Mr. Patient (2).png";
+import zimEugenia from "../../assets/gallery/zimbabwe/Mrs. Eugenia.png";
+import zimBhunuLetitia from "../../assets/gallery/zimbabwe/Mrs. Bhunu Letitia Tambudzai.png";
+import zimDennisGoredema from "../../assets/gallery/zimbabwe/Mr. Dennis Goredema.png";
+import zimChristopherMuza from "../../assets/gallery/zimbabwe/Mr. Christopher Muza.png";
 
 // ===== 4. OTHER INTERNATIONAL FOLDER IMPORTS (../../assets/gallery/otherinternationalpatient/...) =====
 import otherSample from "../../assets/gallery/otherinternationalpatient/Bangladesh Patient.png";
 
 const GALLERY_DATA = {
   fiji: [
-    { src: fijiAmitKumar, title: "Mr. Amit Kumar", country: "Fiji" },
-    { src: fijiBimlaWati, title: "Mrs. Bimla Wati", country: "Fiji" },
-    { src: fijiPatient, title: "Mr. Patient Fiji", country: "Fiji" },
-    { src: fijiKamalPrakash, title: "Mr. Kamal Prakash Nadi", country: "Fiji" },
-    { src: fijiKeshwanPrasad, title: "Mr. Keshwan Prasad", country: "Fiji" },
-    { src: fijiSanjeetKumar, title: "Mr. Sanjeet Kumar", country: "Fiji" },
-    { src: fijiSureshChand, title: "Mr. Suresh Chand", country: "Fiji" },
-    { src: fijiNarendraChandra, title: "Mr. Narendra Chandra", country: "Fiji" },
     { src: fijiNitinPratap, title: "Mr. Nitin Nilash Pratap", country: "Fiji" },
+    { src: fijiSanjeetKumar, title: "Mr. Sanjeet Kumar", country: "Fiji" },
+    { src: fijiBimlaWati, title: "Mrs. Bimla Wati", country: "Fiji" },
+    { src: fijiAmitKumar, title: "Mr. Amit Kumar", country: "Fiji" },
+    { src: fijiKeshwanPrasad, title: "Mr. Keshwan Prasad", country: "Fiji" },
+    { src: fijiKamalPrakash, title: "Mr. Kamal Prakash Nadi", country: "Fiji" },
+    { src: fijiNarendraChandra, title: "Mr. Narendra Chandra", country: "Fiji" },
+    { src: fijiPatient, title: "Mr. Patient Fiji", country: "Fiji" },
     { src: fijiSatishChandra, title: "Mr. Satish Chandra", country: "Fiji" },
+    { src: fijiSureshChand, title: "Mr. Suresh Chand", country: "Fiji" },  
   ],
   mauritius: [
-    { src: mauAziimRamzan, title: "Mr. Aziim Ramzan", country: "Mauritius" },
-    { src: mauPatient2, title: "Mauritius Patient", country: "Mauritius" },
-    { src: mauPatient1, title: "Mauritius Patient", country: "Mauritius" },
+    { src: mauAnandKumarChinia, title: "Mr. Anand Kumar Chinia", country: "Mauritius" },
     { src: mauPravinBagumbur, title: "Mr. Pravin Bagumbur", country: "Mauritius" },
     { src: mauRobinBobulal, title: "Mr. Robin Bobulal", country: "Mauritius" },
-    { src: mauSunilduthPutty, title: "Mr. Sunilduth Putty", country: "Mauritius" },
-    { src: mauSunilduttPutty, title: "Mr. Sunildutt Putty", country: "Mauritius" },
-    { src: mauVedanandPrayag, title: "Mr. Vedanand Prayag", country: "Mauritius" },
     { src: mauSoonitaGoorbin, title: "Ms. Soonita Goorbin", country: "Mauritius" },
-    { src: mauAnandKumarChinia, title: "Mr. Anand Kumar Chinia", country: "Mauritius" },
+    { src: mauPatient2, title: "Mauritius Patient", country: "Mauritius" },
+    { src: mauPatient1, title: "Mauritius Patient", country: "Mauritius" },
+    { src: mauAziimRamzan, title: "Mr. Aziim Ramzan", country: "Mauritius" },
+    { src: mauVedanandPrayag, title: "Mr. Vedanand Prayag", country: "Mauritius" },
+    { src: mauSunilduthPutty, title: "Mr. Sunilduth Putty", country: "Mauritius" },
   ],
   zimbabwe: [
-    { src: zimFlorence, title: "Florence", country: "Zimbabwe" },
     { src: zimMasterKyire, title: "Master Kyire", country: "Zimbabwe" },
-    { src: zimChristopherMuza, title: "Mr. Christopher Muza", country: "Zimbabwe" },
-    { src: zimDennisGoredema, title: "Mr. Dennis Goredema", country: "Zimbabwe" },
-    { src: zimKamurayiMambayo, title: "Mr. Kamurayi Mambayo", country: "Zimbabwe" },
     { src: zimPatient2, title: "Zimbabwe Patient", country: "Zimbabwe" },
     { src: zimPatient1, title: "Zimbabwe Patient", country: "Zimbabwe" },
-    { src: zimBhunuLetitia, title: "Mrs. Bhunu Letitia Tambudzai", country: "Zimbabwe" },
-    { src: zimEugenia, title: "Mrs. Eugenia", country: "Zimbabwe" },
-    { src: zimPatientCard2, title: "Zimbabwe Patient", country: "Zimbabwe" },
-    { src: zimPatientCard1, title: "Zimbabwe Patient", country: "Zimbabwe" },
     { src: zimEmanuelNyanyiwa, title: "Mr. Emanuel Nyanyiwa", country: "Zimbabwe" },
     { src: zimEstherMazando, title: "Mr. Esther Mazando", country: "Zimbabwe" },
     { src: zimShingiChinove, title: "Mr. Shingi Chinove", country: "Zimbabwe" },
+    { src: zimKamurayiMambayo, title: "Mr. Kamurayi Mambayo", country: "Zimbabwe" },
+    { src: zimFlorence, title: "Florence", country: "Zimbabwe" },
+    { src: zimPatientCard1, title: "Zimbabwe Patient", country: "Zimbabwe" },
+    { src: zimEugenia, title: "Mrs. Eugenia", country: "Zimbabwe" },
+    { src: zimBhunuLetitia, title: "Mrs. Bhunu Letitia Tambudzai", country: "Zimbabwe" },
+    { src: zimDennisGoredema, title: "Mr. Dennis Goredema", country: "Zimbabwe" },
+    { src: zimPatientCard2, title: "Zimbabwe Patient", country: "Zimbabwe" },
+    { src: zimChristopherMuza, title: "Mr. Christopher Muza", country: "Zimbabwe" },
   ],
   other: [
     { src: otherSample, title: "International Patient", country: "Other International" },
