@@ -2,7 +2,27 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import {
+  CheckCircle2,
+  Clock,
+  ShieldCheck,
+  FileText,
+  ArrowRight,
+  MessageSquare,
+  Users,
+  HeartHandshake,
+  Building2,
+  Stethoscope,
+  Sparkles,
+  Heart,
+  Activity,
+  Dna,
+  Send,
+  UserCheck,
+  Shield,
+  DollarSign,
+  Handshake,
+} from "lucide-react";
 
 // Apne 500x500 px icon/image files ke exact paths yahan set karein:
 import heartSurgeryIcon from "../../assets/treatments/Heart Surgery & Valve Surgery.webp";
@@ -49,21 +69,14 @@ const PARTNER_HOSPITALS = [
     logo: yatharthLogo,
   },
 ];
-import { 
-  CheckCircle2, Clock, ShieldCheck, FileText, ArrowRight, MessageSquare, 
-  Users, HeartHandshake, Building2, Stethoscope, Sparkles, Heart, Activity,
-  Dna, Send, UserCheck, Shield, DollarSign, Handshake
-} from "lucide-react";
 
 export default function BecomeAPartnerPage() {
   return (
     <div className="min-h-screen bg-white text-gray-800 font-sans overflow-x-hidden">
-      
       {/* 🚀 1. Hero Banner */}
       <section className="bg-gradient-to-br from-blue-950 via-[#073b75] to-blue-900 text-white py-16 lg:py-20 relative overflow-hidden">
         <div className="max-w-[1440px] mx-auto px-4 xl:px-12 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            
             <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-2 bg-blue-800/60 border border-blue-700/50 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider mb-6 text-cyan-300 backdrop-blur-sm">
                 <Sparkles className="w-3.5 h-3.5" /> Free to apply. We reply within 2 business days.
@@ -102,7 +115,6 @@ export default function BecomeAPartnerPage() {
                 <p className="text-sm text-cyan-100">Guiding families together for world-class healthcare in India.</p>
               </div>
             </div>
-
           </div>
         </div>
       </section>
@@ -629,7 +641,6 @@ export default function BecomeAPartnerPage() {
           </form>
         </div>
       </section>
-
     </div>
   );
 }
