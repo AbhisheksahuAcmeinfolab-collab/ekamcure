@@ -1,6 +1,54 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
+import { ArrowRight } from "lucide-react";
+
+// Apne 500x500 px icon/image files ke exact paths yahan set karein:
+import heartSurgeryIcon from "../../assets/treatments/Heart Surgery & Valve Surgery.webp";
+import kidneyTransplantIcon from "../../assets/treatments/Kidney Transplant.webp";
+import kneeReplacementIcon from "../../assets/treatments/Knee Replacement.webp";
+import hipReplacementIcon from "../../assets/treatments/Hip Replacement.webp";
+import spineSurgeryIcon from "../../assets/treatments/Spine Surgery.webp";
+import ivfTreatmentIcon from "../../assets/treatments/IVF Treatment.webp";
+import cancerTreatmentIcon from "../../assets/treatments/Cancer Treatment.webp";
+import organTransplantsIcon from "../../assets/treatments/Organ Transplants.webp";
+
+const POPULAR_TREATMENTS = [
+  { name: "Heart Surgery & Valve Surgery", icon: heartSurgeryIcon },
+  { name: "Kidney Transplant", icon: kidneyTransplantIcon },
+  { name: "Knee Replacement", icon: kneeReplacementIcon },
+  { name: "Hip Replacement", icon: hipReplacementIcon },
+  { name: "Spine Surgery", icon: spineSurgeryIcon },
+  { name: "IVF Treatment", icon: ivfTreatmentIcon },
+  { name: "Cancer Treatment", icon: cancerTreatmentIcon },
+  { name: "Organ Transplants", icon: organTransplantsIcon },
+];
+
+// Apne hospital logo files ke exact paths yahan set karein:
+import maxLogo from "../../assets/hospitals/max.webp";
+import apolloLogo from "../../assets/hospitals/apollo.webp";
+import fortisLogo from "../../assets/hospitals/fortis.webp";
+import yatharthLogo from "../../assets/hospitals/yatharth.webp";
+
+const PARTNER_HOSPITALS = [
+  {
+    name: "Max Healthcare",
+    logo: maxLogo,
+  },
+  {
+    name: "Apollo Hospitals",
+    logo: apolloLogo,
+  },
+  {
+    name: "Fortis Healthcare",
+    logo: fortisLogo,
+  },
+  {
+    name: "Yatharth Hospitals",
+    logo: yatharthLogo,
+  },
+];
 import { 
   CheckCircle2, Clock, ShieldCheck, FileText, ArrowRight, MessageSquare, 
   Users, HeartHandshake, Building2, Stethoscope, Sparkles, Heart, Activity,
@@ -165,30 +213,40 @@ export default function BecomeAPartnerPage() {
         </div>
       </section>
 
-      {/* 🏥 4. Our Partner Hospitals (Visual Logo Badge Cards) */}
+      {/* 🏥 4. Our Partner Hospitals (Real Logo Cards) */}
       <section className="py-16 bg-blue-50/60 border-y border-gray-200/60">
         <div className="max-w-[1440px] mx-auto px-4 xl:px-12 text-center">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#053161] mb-3">Our partner hospitals</h2>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#053161] mb-3">
+            Our partner hospitals
+          </h2>
           <p className="text-gray-600 max-w-2xl mx-auto mb-10">
             We match each patient to the right hospital and specialist from our network of 10+ accredited hospitals in India.
           </p>
-          
+
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-5xl mx-auto">
-            {[
-              { name: "Max Healthcare", code: "Max" },
-              { name: "Apollo Hospitals", code: "Apollo" },
-              { name: "Fortis Healthcare", code: "Fortis" },
-              { name: "Yatharth Hospitals", code: "Yatharth" },
-            ].map((hospital, idx) => (
-              <div 
+            {PARTNER_HOSPITALS.map((hospital, idx) => (
+              <div
                 key={idx}
-                className="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 flex flex-col items-center justify-center gap-3 transition-all duration-300 hover:shadow-xl hover:scale-105 hover:border-blue-500 group cursor-default"
+                className="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 flex flex-col items-center justify-between gap-4 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 hover:border-blue-500 group cursor-default"
               >
-                <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-blue-900 to-[#073b75] text-white flex items-center justify-center font-black text-xl shadow-md border border-blue-800 group-hover:scale-110 transition-transform">
-                  {hospital.code}
+                <div className="relative w-full h-20 flex items-center justify-center px-2">
+                  <Image
+                    src={hospital.logo}
+                    alt={`${hospital.name} logo`}
+                    fill
+                    sizes="(max-width: 640px) 45vw, 20vw"
+                    className="object-contain p-1 group-hover:scale-105 transition-transform duration-300"
+                  />
                 </div>
-                <span className="font-extrabold text-[#053161] text-base group-hover:text-blue-600 transition-colors">{hospital.name}</span>
-                <span className="text-[11px] font-semibold text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-100">NABH / JCI Accredited</span>
+
+                <div className="flex flex-col items-center gap-2">
+                  <span className="font-extrabold text-[#053161] text-base group-hover:text-blue-600 transition-colors">
+                    {hospital.name}
+                  </span>
+                  <span className="text-[11px] font-semibold text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-100">
+                    NABH / JCI Accredited
+                  </span>
+                </div>
               </div>
             ))}
           </div>
@@ -199,34 +257,36 @@ export default function BecomeAPartnerPage() {
       <section className="py-20">
         <div className="max-w-[1440px] mx-auto px-4 xl:px-12">
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <h2 className="text-3xl font-extrabold text-[#053161] mb-4">Treatments families ask us about most</h2>
-            <p className="text-gray-600">You can send us any case. These are the ones we are asked about every day:</p>
+            <h2 className="text-3xl font-extrabold text-[#053161] mb-4">
+              Treatments families ask us about most
+            </h2>
+            <p className="text-gray-600">
+              You can send us any case. These are the ones we are asked about every day:
+            </p>
           </div>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto mb-12">
-            {[
-              { name: "Heart Surgery & Valve Surgery", icon: Heart },
-              { name: "Kidney Transplant", icon: Activity },
-              { name: "Knee Replacement", icon: Activity },
-              { name: "Hip Replacement", icon: Activity },
-              { name: "Spine Surgery", icon: Dna },
-              { name: "IVF Treatment", icon: Sparkles },
-              { name: "Cancer Treatment", icon: Stethoscope },
-              { name: "Organ Transplants", icon: ShieldCheck },
-            ].map((item, idx) => {
-              const IconComp = item.icon;
-              return (
-                <div 
-                  key={idx}
-                  className="bg-slate-50 p-6 rounded-2xl border border-gray-200/80 text-center transition-all duration-300 hover:-translate-y-1.5 hover:bg-white hover:shadow-xl hover:border-blue-400 group cursor-default"
-                >
-                  <div className="w-12 h-12 rounded-xl bg-blue-100/60 text-[#053161] flex items-center justify-center mx-auto mb-4 group-hover:bg-[#053161] group-hover:text-white transition-colors duration-300">
-                    <IconComp className="w-6 h-6" />
-                  </div>
-                  <h3 className="font-bold text-gray-800 text-sm sm:text-base group-hover:text-[#053161] transition-colors">{item.name}</h3>
+            {POPULAR_TREATMENTS.map((item, idx) => (
+              <div
+                key={idx}
+                className="bg-slate-50 p-6 rounded-2xl border border-gray-200/80 text-center transition-all duration-300 hover:-translate-y-1.5 hover:bg-white hover:shadow-xl hover:border-blue-400 group cursor-default"
+              >
+                <div className="relative w-16 h-16 rounded-2xl bg-blue-100/60 p-3 flex items-center justify-center mx-auto mb-4 group-hover:bg-blue-50 transition-colors duration-300">
+                  <Image
+                    src={item.icon}
+                    alt={item.name}
+                    fill
+                    sizes="64px"
+                    className="object-contain p-2 group-hover:scale-105 transition-transform duration-300"
+                  />
                 </div>
-              );
-            })}
+                <h3 className="font-bold text-gray-800 text-sm sm:text-base group-hover:text-[#053161] transition-colors">
+                  {item.name}
+                </h3>
+              </div>
+            ))}
           </div>
+
           <div className="text-center">
             <Link
               href="/treatments"
