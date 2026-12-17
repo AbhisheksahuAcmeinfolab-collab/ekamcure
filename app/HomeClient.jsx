@@ -23,7 +23,7 @@ import pic11 from "../assets/newimage/Knee Replacement Surgery in India.png";
 import pic12 from "../assets/newimage/Best Spine Surgery in India.png";
 import pic13 from "../assets/newimage/Superficial Parotidectomy Surgery in India.png";
 
-import pic15 from "../assets/recent/Abdullah AI Mamun.webp";
+import pic15 from "../assets/gallery/fiji/Mr. Nitin Nilash Pratap.png";
 import pic16 from "../assets/recent/Christopher Muza3.png";
 import pic17 from "../assets/recent/Keshwan Prasad.png";
 import pic18 from "../assets/recent/SunilDuth Putty2.png";
@@ -112,11 +112,11 @@ const specialties = [
 
 const patients = [
   {
-    name: "Abdullah AI Mamun",
-    country: "Bangladesh",
-    treatment: "Health Checkup",
-    hospital: "Balaji Action Hospital",
-    location: "Paschim vihar, New Delhi, India",
+    name: "Mr. Nitin Nilesh Pratap",
+    country: "Fiji",
+    treatment: "Underwent Valve Replacement Surgery",
+    hospital: "Max Super Speciality Hospital",
+    location: "Sector 128, Noida, India",
     media: pic15,
     type: "image",
   },
