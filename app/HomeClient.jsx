@@ -11,7 +11,7 @@ import {
 import { motion } from "framer-motion";
 import Link from "next/link";
 
-import pic1 from "../assets/newimage/front1.webp";
+import pic1 from "../assets/newimage/Treatment in India for International Patients.webp";
 import pic4 from "../assets/newimage/IVF Treatment in India.png";
 import pic5 from "../assets/newimage/Best Prostate Cancer Treatment in India.png";
 import pic6 from "../assets/newimage/Breast Cancer Treatment in India.png";
