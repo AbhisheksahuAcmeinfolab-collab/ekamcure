@@ -24,10 +24,10 @@ import pic12 from "../assets/newimage/Best Spine Surgery in India.png";
 import pic13 from "../assets/newimage/Superficial Parotidectomy Surgery in India.png";
 
 import pic15 from "../assets/gallery/fiji/Mr. Nitin Nilash Pratap.png";
-import pic16 from "../assets/recent/Christopher Muza3.png";
-import pic17 from "../assets/recent/Keshwan Prasad.png";
-import pic18 from "../assets/recent/SunilDuth Putty2.png";
-import pic19 from "../assets/recent/Yogita Singh.png";
+import pic16 from "../assets/gallery/mauritius/Mr. Anand Kumar Chinia.png";
+import pic17 from "../assets/gallery/zimbabwe/Master Kyire.png";
+import pic18 from "../assets/gallery/otherinternationalpatient/Bangladesh Patient.png";
+import pic19 from "../assets/gallery/mauritius/Mr. PRAVIN BAGUMBUR.png";
 
 import "swiper/css";
 import "swiper/css/navigation";
@@ -121,38 +121,38 @@ const patients = [
     type: "image",
   },
   {
-    name: "Christopher Muza",
-    country: "Zimbabwe",
-    treatment: "Urology",
-    hospital: "Yatharth Hospital",
-    location: "Noida",
+    name: "Mr. Anand Kumar Chinia",
+    country: "Mauritius",
+    treatment: "Minimally Invasive Bypass Surgery (CABG)",
+    hospital: "Max Super Speciality Hospital",
+    location: "Sector 128, Noida, India",
     media: pic16,
     type: "image",
   },
   {
-    name: "Keshwan Prasad",
-    country: "Fiji",
-    treatment: "Cardiac Surgery",
-    hospital: "Max Super Speciality Hospital",
-    location: "Noida Sec-128, India",
+    name: "Master Kyire",
+    country: "Zimbabwe",
+    treatment: "Nephrectomy",
+    hospital: "Yatharth Super Speciality Hospital",
+    location: "Greater Noida",
     media: pic17,
     type: "image",
   },
   {
-    name: "Sunilduth Putty",
-    country: "Mauritius",
-    treatment: "Cardiac surgery",
-    hospital: "Max Super Speciality Hospital",
-    location: "Noida Sec-128, India",
+    name: "Abdullah AI Mamun",
+    country: "Bangladesh",
+    treatment: "Health Checkup",
+    hospital: "Balaji Action Hospital",
+    location: "Paschim vihar, New Delhi, India",
     media: pic18,
     type: "image",
   },
   {
-    name: "Yogita Singh",
-    country: "Fiji",
-    treatment: "Ca Cervix",
-    hospital: "Yatharth Hospital",
-    location: "Greater Noida, India",
+    name: "Mr. Pravin Bagumbur",
+    country: "Mauritius",
+    treatment: "Minimal Invasive Cardiac Surgery (MICS)",
+    hospital: "Max Super Speciality Hospital",
+    location: "Sector 128, Noida, India",
     media: pic19,
     type: "image",
   },
