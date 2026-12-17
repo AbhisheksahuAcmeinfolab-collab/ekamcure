@@ -259,12 +259,12 @@ export default function Home() {
           <div className="absolute inset-0 z-0">
             <Image
               src={pic1}
-              alt="Ekam Medical Tourism Banner"
+              alt="Treatment in India for International Patients"
               fill
-              className="object-cover object-center opacity-30 scale-105 transform"
+              className="object-cover object-center opacity-70"
               priority
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-blue-950/95 via-[#053161]/90 to-blue-900/80" />
+            <div className="absolute inset-0 bg-gradient-to-r from-blue-950/80 via-[#053161]/55 to-blue-900/25" />
           </div>
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
