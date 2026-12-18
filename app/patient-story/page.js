@@ -89,6 +89,7 @@ const PATIENTS = [
     hospital: "Max Super Speciality Hospital",
     location: "Noida Sec-128, India",
     media: fijiKeshwanPrasad,
+    videoUrl: "https://www.youtube.com/watch?v=kFUijCYIHAU",
   },
   {
     name: "Mr. Kamal Prakash Nadi",
@@ -97,6 +98,7 @@ const PATIENTS = [
     hospital: "Partner Hospital",
     location: "India",
     media: fijiKamalPrakash,
+    videoUrl: "https://www.youtube.com/watch?v=AjRSPGuUq50",
   },
   {
     name: "Mr. Narendra Chandra",
@@ -125,10 +127,11 @@ const PATIENTS = [
   {
     name: "Mr. Suresh Chand",
     country: "Fiji",
-    treatment: "Specialized Care",
+    treatment: "Heart Valve Surgery",
     hospital: "Partner Hospital",
-    location: "India",
+    location: "New Delhi, India",
     media: fijiSureshChand,
+    videoUrl: "https://www.youtube.com/watch?v=jMaLr0QkPZk",
   },
 
   // Mauritius
@@ -143,10 +146,11 @@ const PATIENTS = [
   {
     name: "Mr. Pravin Bagumbur",
     country: "Mauritius",
-    treatment: "Specialized Care",
+    treatment: "Cardiac Surgery",
     hospital: "Partner Hospital",
     location: "India",
     media: mauPravinBagumbur,
+    videoUrl: "https://www.youtube.com/watch?v=YVseF9wkpao",
   },
   {
     name: "Mr. Robin Bobulal",
@@ -187,6 +191,7 @@ const PATIENTS = [
     hospital: "Max Hospital",
     location: "Noida, India",
     media: mauAziimRamzan,
+    videoUrl: "https://www.youtube.com/watch?v=u--DGk3BKYk",
   },
   {
     name: "Mr. Vedanand Prayag",
@@ -203,6 +208,7 @@ const PATIENTS = [
     hospital: "Max Hospital",
     location: "Noida, India",
     media: mauSunilduthPutty,
+    videoUrl: "https://www.youtube.com/watch?v=-byO8roa5vI",
   },
 
   // Zimbabwe
@@ -261,6 +267,7 @@ const PATIENTS = [
     hospital: "Yatharth Hospital",
     location: "Noida, India",
     media: zimKamurayiMambayo,
+    videoUrl: "https://www.youtube.com/watch?v=FuX4pQNBNEY",
   },
   {
     name: "Florence",
@@ -269,6 +276,7 @@ const PATIENTS = [
     hospital: "Partner Hospital",
     location: "India",
     media: zimFlorence,
+    videoUrl: "https://www.youtube.com/watch?v=2UnjdXoTSNo",
   },
   {
     name: "Zimbabwe Patient",
@@ -301,6 +309,7 @@ const PATIENTS = [
     hospital: "Partner Hospital",
     location: "India",
     media: zimDennisGoredema,
+    videoUrl: "https://www.youtube.com/watch?v=12FGoVnCtzs",
   },
   {
     name: "Zimbabwe Patient",
@@ -392,53 +401,85 @@ export default function PatientStoriesPage() {
           })}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
           {filteredPatients.map((p, idx) => (
             <motion.article
               key={`${p.country}-${p.name}-${idx}`}
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.25, delay: Math.min(idx * 0.02, 0.25) }}
-              className="bg-white rounded-2xl border border-[#DCE5F0] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col sm:flex-row"
+              className="bg-white rounded-2xl border border-[#DCE5F0] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col"
             >
-              <div className="relative w-full sm:w-48 h-52 sm:h-auto shrink-0 bg-slate-100">
+              {/* Full Horizontal Photo */}
+              <div className="relative aspect-[16/10] w-full bg-slate-100 overflow-hidden">
                 <Image
                   src={p.media}
                   alt={p.name}
                   fill
-                  sizes="(max-width: 640px) 100vw, 192px"
-                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover object-top"
                 />
               </div>
 
-              <div className="p-5 flex-1 flex flex-col justify-between">
+              {/* Details Body */}
+              <div className="p-6 flex-1 flex flex-col justify-between">
                 <div>
-                  <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-[#1B4F9C] bg-[#EEF4FC] px-2.5 py-0.5 rounded-full mb-2">
-                    {p.country}
-                  </span>
-                  <h2 className="text-lg font-bold text-[#053161] leading-snug mb-3">
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-[#1B4F9C] bg-[#EEF4FC] px-2.5 py-0.5 rounded-full">
+                      {p.country}
+                    </span>
+                    <span className="text-xs font-semibold text-emerald-700">
+                      Verified Story
+                    </span>
+                  </div>
+
+                  <h2 className="text-xl font-bold text-[#053161] leading-snug mb-4">
                     {p.name}
                   </h2>
 
-                  <ul className="text-sm text-gray-700 space-y-1.5">
-                    <li>
-                      <strong className="text-[#053161]">Native Country:</strong> {p.country}
-                    </li>
-                    <li>
-                      <strong className="text-[#053161]">Treatment:</strong> {p.treatment}
-                    </li>
-                    <li>
-                      <strong className="text-[#053161]">Hospital:</strong> {p.hospital}
-                    </li>
-                    <li>
-                      <strong className="text-[#053161]">Location:</strong> {p.location}
-                    </li>
-                  </ul>
+                  <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-gray-700">
+                    <div>
+                      <dt className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+                        Native Country
+                      </dt>
+                      <dd className="font-medium text-slate-800">{p.country}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+                        Treatment
+                      </dt>
+                      <dd className="font-medium text-slate-800">{p.treatment}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+                        Hospital
+                      </dt>
+                      <dd className="font-medium text-slate-800">{p.hospital}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+                        Location
+                      </dt>
+                      <dd className="font-medium text-slate-800">{p.location}</dd>
+                    </div>
+                  </dl>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-                  <span>Facilitated by Ekam</span>
-                  <span className="font-semibold text-emerald-700">Verified Story</span>
+                <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3 text-xs">
+                  <span className="text-slate-500">Facilitated by Ekam</span>
+
+                  {p.videoUrl ? (
+                    <a
+                      href={p.videoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#053161] hover:bg-[#1B4F9C] text-white font-semibold transition-colors"
+                    >
+                      <span>▶ Watch Video</span>
+                    </a>
+                  ) : (
+                    <span className="text-slate-400 font-medium">Photo Story</span>
+                  )}
                 </div>
               </div>
             </motion.article>
