@@ -1,349 +1,197 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useMemo } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 
+// Banner image
 import img from "../../assets/recent/Testimonial.webp";
 
-import pic1 from "../../assets/recent/Abdullah AI Mamun.webp";
-import pic2 from "../../assets/recent/Christopher Muza3.png";
-import pic3 from "../../assets/recent/Keshwan Prasad.png";
-import pic4 from "../../assets/recent/SunilDuth Putty2.png";
-import pic5 from "../../assets/recent/Yogita Singh.png";
-import pic8 from "../../assets/recent/Junior Goredema.png";
-import pic9 from "../../assets/recent/Narendra Chand.png";
-import pic10 from "../../assets/recent/Brij Lata.png";
-import pic12 from "../../assets/recent/Kamurayi Mambayo.png";
-import pic16 from "../../assets/recent/Satish Chandra.png";
-import pic17 from "../../assets/recent/Adbul Aziim Ramzan.png";
-import pic20 from "../../assets/recent/Bissun Prasad.png";
-import pic21 from "../../assets/recent/Deepak Dhookoo.png";
-import pic22 from "../../assets/recent/Shylotte Kativhu2.png";
+// ===== 1. FIJI (10) =====
+import fijiNitinPratap from "../../assets/gallery/fiji/Mr. Nitin Nilash Pratap.png";
+import fijiSanjeetKumar from "../../assets/gallery/fiji/Mr. Sanjeet Kumar.png";
+import fijiBimlaWati from "../../assets/gallery/fiji/Mrs. Bimla Wati.png";
+import fijiAmitKumar from "../../assets/gallery/fiji/Mr. Amit Kumar.png";
+import fijiKeshwanPrasad from "../../assets/gallery/fiji/Mr. Keshwan Prasad.png";
+import fijiKamalPrakash from "../../assets/gallery/fiji/Mr. kamal Prakash Nadi.png";
+import fijiNarendraChandra from "../../assets/gallery/fiji/Mr. Narendra Chandra.png";
+import fijiPatient from "../../assets/gallery/fiji/Mr. Patient Fiji.png";
+import fijiSatishChandra from "../../assets/gallery/fiji/Mr. Satish Chandra.png";
+import fijiSureshChand from "../../assets/gallery/fiji/Mr. Suresh Chand.png";
 
-const patients = [
-  {
-    name: "Abdullah AI Mamun",
-    country: "Bangladesh",
-    treatment: "Health Checkup",
-    hospital: "Balaji Action Hospital",
-    location: "Paschim Vihar, New Delhi, India",
-    media: pic1,
-    type: "image",
-  },
-  {
-    name: "Christopher Muza",
-    country: "Zimbabwe",
-    treatment: "Urology",
-    hospital: "Yatharth Hospital",
-    location: "Noida",
-    media: pic2,
-    type: "image",
-  },
-  {
-    name: "Keshwan Prasad",
-    country: "Fiji",
-    treatment: "Cardiac Surgery",
-    hospital: "Max Super Speciality Hospital",
-    location: "Noida Sec-128, India",
-    media: pic3,
-    type: "image",
-  },
-  {
-    name: "Sunilduth Putty",
-    country: "Mauritius",
-    treatment: "Cardiac Surgery",
-    hospital: "Max Hospital",
-    location: "Noida",
-    media: pic4,
-    type: "image",
-  },
-  {
-    name: "Yogita Singh",
-    country: "Fiji",
-    treatment: "Ca Cervix",
-    hospital: "Yatharth Hospital",
-    location: "Greater Noida, India",
-    media: pic5,
-    type: "image",
-  },
-  {
-    name: "Junior Goredema",
-    country: "Zimbabwe",
-    treatment: "Eye",
-    hospital: "The Sight Avenue",
-    location: "Delhi",
-    media: pic8,
-    type: "image",
-  },
-  {
-    name: "Narendra Chand",
-    country: "Fiji",
-    treatment: "Glucoma",
-    hospital: "The Sight Avenue",
-    location: "Delhi",
-    media: pic9,
-    type: "image",
-  },
-  {
-    name: "Brij Lata",
-    country: "Fiji",
-    treatment: "ENT",
-    hospital: "Max Hospital",
-    location: "Noida",
-    media: pic10,
-    type: "image",
-  },
-  {
-    name: "Kamurayi Mambayo",
-    country: "Zimbabwe",
-    treatment: "Hip Replacement",
-    hospital: "Yatharth Hospital",
-    location: "Noida",
-    media: pic12,
-    type: "image",
-  },
-  {
-    name: "Satish Chandra",
-    country: "Fiji",
-    treatment: "Eye",
-    hospital: "The Sight Avenue",
-    location: "Delhi",
-    media: pic16,
-    type: "image",
-  },
-  {
-    name: "Adbul Aziim Ramzan",
-    country: "Mauritius",
-    treatment: "Joint Surgery",
-    hospital: "Max Hospital",
-    location: "Noida",
-    media: pic17,
-    type: "image",
-  },
-  {
-    name: "Bissun Prasad",
-    country: "Fiji",
-    treatment: "Sinus",
-    hospital: "Yatharth Hospital",
-    location: "Noida",
-    media: pic20,
-    type: "image",
-  },
-  {
-    name: "Deepak Dhookoo",
-    country: "Mauritius",
-    treatment: "Spine",
-    hospital: "Max Hospital",
-    location: "Noida",
-    media: pic21,
-    type: "image",
-  },
-  {
-    name: "Shylotte Kativhu",
-    country: "Zimbabwe",
-    treatment: "Heal Pain",
-    hospital: "Yatharth hospital",
-    location: "Noida",
-    media: pic22,
-    type: "image",
-  },
+// ===== 2. MAURITIUS (9) =====
+import mauAnandKumarChinia from "../../assets/gallery/mauritius/Mr. Anand Kumar Chinia.png";
+import mauPravinBagumbur from "../../assets/gallery/mauritius/Mr. PRAVIN BAGUMBUR.png";
+import mauRobinBobulal from "../../assets/gallery/mauritius/Mr. Robin Bobulal.png";
+import mauSoonitaGoorbin from "../../assets/gallery/mauritius/Ms. Soonita Goorbin.png";
+import mauPatient2 from "../../assets/gallery/mauritius/Mr. Mauritius (2).png";
+import mauPatient1 from "../../assets/gallery/mauritius/Mr. Mauritius.png";
+import mauAziimRamzan from "../../assets/gallery/mauritius/Mr. Aziim Ramzan.png";
+import mauVedanandPrayag from "../../assets/gallery/mauritius/Mr. Vedanand Prayag.png";
+import mauSunilduthPutty from "../../assets/gallery/mauritius/Mr. Sunilduth Putty.png";
+
+// ===== 3. ZIMBABWE (14) =====
+import zimMasterKyire from "../../assets/gallery/zimbabwe/Master Kyire.png";
+import zimPatient2 from "../../assets/gallery/zimbabwe/Mr. Patient (2).png";
+import zimPatient1 from "../../assets/gallery/zimbabwe/Mr. Patient.png";
+import zimEmanuelNyanyiwa from "../../assets/gallery/zimbabwe/Mr. Emanuel Nyanyiwa.png";
+import zimEstherMazando from "../../assets/gallery/zimbabwe/Mr. Esther Mazando.png";
+import zimShingiChinove from "../../assets/gallery/zimbabwe/Mr. Shingi Chinove.png";
+import zimKamurayiMambayo from "../../assets/gallery/zimbabwe/Mr. Kamurayi Mambayo.png";
+import zimFlorence from "../../assets/gallery/zimbabwe/Florence.png";
+import zimPatientCard1 from "../../assets/gallery/zimbabwe/Zimbabwe Patient.png";
+import zimEugenia from "../../assets/gallery/zimbabwe/Mrs. Eugenia.png";
+import zimBhunuLetitia from "../../assets/gallery/zimbabwe/Mrs. Bhunu Letitia Tambudzai.png";
+import zimDennisGoredema from "../../assets/gallery/zimbabwe/Mr. Dennis Goredema.png";
+import zimPatientCard2 from "../../assets/gallery/zimbabwe/Zimbabwe Patient (2).png";
+import zimChristopherMuza from "../../assets/gallery/zimbabwe/Mr. Christopher Muza.png";
+
+// ===== 4. OTHER INTERNATIONAL (1) =====
+import otherBangladeshPatient from "../../assets/gallery/otherinternationalpatient/Bangladesh Patient.png";
+
+const PATIENTS = [
+  // Fiji
+  { name: "Mr. Nitin Nilash Pratap", country: "Fiji", media: fijiNitinPratap },
+  { name: "Mr. Sanjeet Kumar", country: "Fiji", media: fijiSanjeetKumar },
+  { name: "Mrs. Bimla Wati", country: "Fiji", media: fijiBimlaWati },
+  { name: "Mr. Amit Kumar", country: "Fiji", media: fijiAmitKumar },
+  { name: "Mr. Keshwan Prasad", country: "Fiji", media: fijiKeshwanPrasad },
+  { name: "Mr. Kamal Prakash Nadi", country: "Fiji", media: fijiKamalPrakash },
+  { name: "Mr. Narendra Chandra", country: "Fiji", media: fijiNarendraChandra },
+  { name: "Mr. Patient Fiji", country: "Fiji", media: fijiPatient },
+  { name: "Mr. Satish Chandra", country: "Fiji", media: fijiSatishChandra },
+  { name: "Mr. Suresh Chand", country: "Fiji", media: fijiSureshChand },
+
+  // Mauritius
+  { name: "Mr. Anand Kumar Chinia", country: "Mauritius", media: mauAnandKumarChinia },
+  { name: "Mr. Pravin Bagumbur", country: "Mauritius", media: mauPravinBagumbur },
+  { name: "Mr. Robin Bobulal", country: "Mauritius", media: mauRobinBobulal },
+  { name: "Ms. Soonita Goorbin", country: "Mauritius", media: mauSoonitaGoorbin },
+  { name: "Mauritius Patient", country: "Mauritius", media: mauPatient2 },
+  { name: "Mauritius Patient", country: "Mauritius", media: mauPatient1 },
+  { name: "Mr. Aziim Ramzan", country: "Mauritius", media: mauAziimRamzan },
+  { name: "Mr. Vedanand Prayag", country: "Mauritius", media: mauVedanandPrayag },
+  { name: "Mr. Sunilduth Putty", country: "Mauritius", media: mauSunilduthPutty },
+
+  // Zimbabwe
+  { name: "Master Kyire", country: "Zimbabwe", media: zimMasterKyire },
+  { name: "Zimbabwe Patient", country: "Zimbabwe", media: zimPatient2 },
+  { name: "Zimbabwe Patient", country: "Zimbabwe", media: zimPatient1 },
+  { name: "Mr. Emanuel Nyanyiwa", country: "Zimbabwe", media: zimEmanuelNyanyiwa },
+  { name: "Mr. Esther Mazando", country: "Zimbabwe", media: zimEstherMazando },
+  { name: "Mr. Shingi Chinove", country: "Zimbabwe", media: zimShingiChinove },
+  { name: "Mr. Kamurayi Mambayo", country: "Zimbabwe", media: zimKamurayiMambayo },
+  { name: "Florence", country: "Zimbabwe", media: zimFlorence },
+  { name: "Zimbabwe Patient", country: "Zimbabwe", media: zimPatientCard1 },
+  { name: "Mrs. Eugenia", country: "Zimbabwe", media: zimEugenia },
+  { name: "Mrs. Bhunu Letitia Tambudzai", country: "Zimbabwe", media: zimBhunuLetitia },
+  { name: "Mr. Dennis Goredema", country: "Zimbabwe", media: zimDennisGoredema },
+  { name: "Zimbabwe Patient", country: "Zimbabwe", media: zimPatientCard2 },
+  { name: "Mr. Christopher Muza", country: "Zimbabwe", media: zimChristopherMuza },
+
+  // Other International
+  { name: "International Patient", country: "Other International", media: otherBangladeshPatient },
 ];
 
-export default function Gallery() {
-  const [current, setCurrent] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
+const FILTERS = [
+  { key: "All", label: "All Patients" },
+  { key: "Fiji", label: "Fiji" },
+  { key: "Mauritius", label: "Mauritius" },
+  { key: "Zimbabwe", label: "Zimbabwe" },
+  { key: "Other International", label: "Other International" },
+];
 
-  const slides = [];
-  for (let i = 0; i < patients.length; i += 2) {
-    slides.push(patients.slice(i, i + 2));
-  }
+export default function PatientStoriesPage() {
+  const [activeCountry, setActiveCountry] = useState("All");
 
-  useEffect(() => {
-    if (isPaused || slides.length === 0) return;
-
-    const timer = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % slides.length);
-    }, 3000);
-
-    return () => clearInterval(timer);
-  }, [isPaused, slides.length]);
-
-  const handleSlideClick = () => {
-    setIsPaused((prev) => !prev);
-  };
+  const filteredPatients = useMemo(() => {
+    if (activeCountry === "All") return PATIENTS;
+    return PATIENTS.filter((p) => p.country === activeCountry);
+  }, [activeCountry]);
 
   return (
-    <>
+    <main className="bg-[#F6F9FD] min-h-screen">
       {/* Banner Section */}
-      <div className="relative w-full h-[200px] md:h-[200px] bg-blue-100 flex items-center justify-center">
+      <div className="relative w-full h-[220px] md:h-[300px] bg-gradient-to-r from-[#053161] via-[#1B4F9C] to-[#053161] flex items-center justify-center overflow-hidden">
         <Image
           src={img}
-          alt="testimonial"
+          alt="Patient Success Stories Banner"
           fill
-          className="object-cover brightness-80"
+          priority
+          className="object-cover opacity-30"
         />
-        <div className="relative z-10 text-center px-4">
-          <h1 className="text-3xl md:text-5xl font-bold text-white">
-            Testimonial
+        <div className="relative z-10 text-center px-4 max-w-3xl">
+          <span className="inline-block px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-white text-xs font-semibold tracking-wider uppercase mb-3">
+            Ekam Testimonials
+          </span>
+          <h1 className="text-3xl md:text-5xl font-bold text-white tracking-tight">
+            Patient Success Stories
           </h1>
+          <p className="text-white/85 text-sm md:text-base mt-2.5 font-light">
+            Real recovery moments and journeys of international patients treated in India.
+          </p>
         </div>
       </div>
 
-      <section className="bg-white dark:text-black py-12 px-4 md:px-10 overflow-hidden">
-        {/* Heading */}
-        <div className="text-center mb-10">
-          <h2 className="text-2xl md:text-3xl font-semibold">
-            Patient <span className="text-blue-900">Success Stories</span>
-          </h2>
-          <p className="text-gray-600 max-w-2xl mx-auto mt-3 text-sm md:text-base">
-            Every patient journey tells a story of hope and healing.
-          </p>
+      {/* Filter & Cards Grid */}
+      <section className="py-12 md:py-16 px-4 md:px-8 max-w-7xl mx-auto">
+        <div className="flex flex-wrap items-center justify-center gap-2.5 mb-10">
+          {FILTERS.map((tab) => {
+            const isActive = activeCountry === tab.key;
+            return (
+              <button
+                key={tab.key}
+                type="button"
+                onClick={() => setActiveCountry(tab.key)}
+                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${
+                  isActive
+                    ? "bg-[#053161] text-white border-[#053161] shadow-md"
+                    : "bg-white text-[#053161] border-[#DCE5F0] hover:border-[#1B4F9C]"
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
         </div>
 
-        {/* DESKTOP SLIDER */}
-        <div className="relative text-justify mx-auto hidden md:flex flex-col items-center gap-8">
-          <AnimatePresence mode="wait">
-            {slides[current] && (
-              <motion.div
-                key={current}
-                initial={{ x: "100%", opacity: 0 }}
-                animate={{ x: 0, opacity: 1 }}
-                exit={{ x: "-100%", opacity: 0 }}
-                transition={{ duration: 0.6, ease: "easeInOut" }}
-                className="grid grid-cols-1 gap-10 cursor-pointer"
-                onClick={handleSlideClick}
-              >
-                {slides[current].map((p, index) => (
-                  <div
-                    key={index}
-                    className="bg-white border-2 border-blue-900 rounded-2xl shadow-md relative flex flex-col md:flex-row md:w-[570px] mx-auto"
-                  >
-                    <div className="bg-white dark:text-black border-blue-900 rounded-2xl h-[270px] p-6 md:p-8 shadow-md lg:w-5xl md:w-[70%] relative z-20 font-karla text-[17px]">
-                      <h3 className="text-xl md:text-2xl font-semibold mb-3 text-blue-900">
-                        {p.name}
-                      </h3>
-                      <ul className="text-gray-700 text-sm md:text-base space-y-1">
-                        <li>
-                          <strong>Native Country:</strong> {p.country}
-                        </li>
-                        <li>
-                          <strong>Treatment:</strong> {p.treatment}
-                        </li>
-                        <li>
-                          <strong>Hospital:</strong> {p.hospital}
-                        </li>
-                        <li>
-                          <strong>Location:</strong> {p.location}
-                        </li>
-                      </ul>
-                    </div>
-                    <div
-                      className={`md:absolute md:top-1/2 md:-translate-y-1/2 ${
-                        index % 2 === 0
-                          ? "lg:right-[-200px] md:right-[-50px]"
-                          : "lg:right-[-200px] md:right-[-50px]"
-                      } w-[230px] sm:w-[260px] md:w-[280px] mt-6 md:mt-0 bg-white border-2 border-blue-900 rounded-xl overflow-hidden shadow-lg z-20`}
-                    >
-                      <div className="relative w-full h-50">
-                        <Image
-                          src={p.media}
-                          alt={p.name}
-                          fill
-                          className="object-cover w-full h-auto scale-75"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </motion.div>
-            )}
-          </AnimatePresence>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredPatients.map((p, idx) => (
+            <motion.article
+              key={`${p.country}-${p.name}-${idx}`}
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.25, delay: Math.min(idx * 0.02, 0.25) }}
+              className="bg-white rounded-2xl border border-[#DCE5F0] overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col"
+            >
+              <div className="relative aspect-[4/3] w-full bg-slate-100 overflow-hidden">
+                <Image
+                  src={p.media}
+                  alt={p.name}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover hover:scale-105 transition-transform duration-500"
+                />
+              </div>
 
-          {/* Pagination Dots */}
-          <div className="flex justify-center mt-6 space-x-2">
-            {slides.map((_, idx) => (
-              <button
-                key={idx}
-                type="button"
-                onClick={() => setCurrent(idx)}
-                aria-label={`Go to slide ${idx + 1}`}
-                className={`w-3 h-3 rounded-full transition-all ${
-                  idx === current ? "bg-blue-900 w-5" : "bg-gray-400"
-                }`}
-              />
-            ))}
-          </div>
-        </div>
+              <div className="p-5 flex-1 flex flex-col justify-between">
+                <div>
+                  <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-[#1B4F9C] bg-[#EEF4FC] px-2.5 py-0.5 rounded-full mb-2">
+                    {p.country}
+                  </span>
+                  <h2 className="text-lg font-bold text-[#053161] leading-snug">
+                    {p.name}
+                  </h2>
+                </div>
 
-        {/* MOBILE VIEW */}
-        <div className="relative flex md:hidden w-full flex-col mx-auto justify-center">
-          <AnimatePresence mode="wait">
-            {slides[current] && (
-              <motion.div
-                key={current}
-                initial={{ x: "100%", opacity: 0 }}
-                animate={{ x: 0, opacity: 1 }}
-                exit={{ x: "-100%", opacity: 0 }}
-                transition={{ duration: 0.6, ease: "easeInOut" }}
-                className="grid grid-cols-1 gap-10"
-                onClick={handleSlideClick}
-              >
-                {slides[current].map((p, index) => (
-                  <div
-                    key={index}
-                    className="relative flex md:hidden w-full justify-center -ml-12 w-[570px]"
-                  >
-                    <div className="bg-white dark:text-black border-2 border-blue-900 rounded-2xl p-6 shadow-md w-[60%] relative z-10">
-                      <h3 className="text-xl md:text-2xl font-semibold mb-3 text-blue-900">
-                        {p.name}
-                      </h3>
-                      <ul className="text-gray-700 text-sm md:text-base space-y-1">
-                        <li>
-                          <strong>Native Country:</strong> {p.country}
-                        </li>
-                        <li>
-                          <strong>Treatment:</strong> {p.treatment}
-                        </li>
-                        <li>
-                          <strong>Hospital:</strong> {p.hospital}
-                        </li>
-                        <li>
-                          <strong>Location:</strong> {p.location}
-                        </li>
-                      </ul>
-                    </div>
-                    <div className="absolute top-1/2 right-[-14px] -translate-y-1/2 w-[130px] sm:w-[100px] bg-white border-2 border-blue-900 rounded-xl overflow-hidden shadow-lg z-10">
-                      <div className="relative w-full h-35">
-                        <Image
-                          src={p.media}
-                          alt={p.name}
-                          fill
-                          className="object-cover w-full h-40 scale-75"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </motion.div>
-            )}
-          </AnimatePresence>
-
-          {/* Pagination Dots */}
-          <div className="flex justify-center mt-6 space-x-2">
-            {slides.map((_, idx) => (
-              <button
-                key={idx}
-                type="button"
-                onClick={() => setCurrent(idx)}
-                aria-label={`Go to slide ${idx + 1}`}
-                className={`w-3 h-3 rounded-full transition-all ${
-                  idx === current ? "bg-blue-900 w-5" : "bg-gray-400"
-                }`}
-              />
-            ))}
-          </div>
+                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                  <span>Facilitated by Ekam</span>
+                  <span className="font-semibold text-emerald-700">Verified Story</span>
+                </div>
+              </div>
+            </motion.article>
+          ))}
         </div>
       </section>
-    </>
+    </main>
   );
 }
