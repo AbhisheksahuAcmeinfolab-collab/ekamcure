@@ -1,10 +1,14 @@
 "use client";
 import { useState, useMemo } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
+import { Play, ArrowUpRight, MapPin, Building2, Stethoscope, Globe } from "lucide-react";
 
 // Banner image
 import img from "../../assets/recent/Testimonial.webp";
+
+const DEFAULT_VIDEO_GALLERY_URL = "/video";
 
 // ===== 1. FIJI (10) =====
 import fijiNitinPratap from "../../assets/gallery/fiji/Mr. Nitin Nilash Pratap.png";
@@ -50,293 +54,46 @@ import otherBangladeshPatient from "../../assets/gallery/otherinternationalpatie
 
 const PATIENTS = [
   // Fiji
-  {
-    name: "Mr. Nitin Nilash Pratap",
-    country: "Fiji",
-    treatment: "Specialized Care",
-    hospital: "Partner Hospital",
-    location: "India",
-    media: fijiNitinPratap,
-  },
-  {
-    name: "Mr. Sanjeet Kumar",
-    country: "Fiji",
-    treatment: "Specialized Care",
-    hospital: "Partner Hospital",
-    location: "India",
-    media: fijiSanjeetKumar,
-  },
-  {
-    name: "Mrs. Bimla Wati",
-    country: "Fiji",
-    treatment: "Specialized Care",
-    hospital: "Partner Hospital",
-    location: "India",
-    media: fijiBimlaWati,
-  },
-  {
-    name: "Mr. Amit Kumar",
-    country: "Fiji",
-    treatment: "Specialized Care",
-    hospital: "Partner Hospital",
-    location: "India",
-    media: fijiAmitKumar,
-  },
-  {
-    name: "Mr. Keshwan Prasad",
-    country: "Fiji",
-    treatment: "Cardiac Surgery",
-    hospital: "Max Super Speciality Hospital",
-    location: "Noida Sec-128, India",
-    media: fijiKeshwanPrasad,
-    videoUrl: "https://www.youtube.com/watch?v=kFUijCYIHAU",
-  },
-  {
-    name: "Mr. Kamal Prakash Nadi",
-    country: "Fiji",
-    treatment: "Specialized Care",
-    hospital: "Partner Hospital",
-    location: "India",
-    media: fijiKamalPrakash,
-    videoUrl: "https://www.youtube.com/watch?v=AjRSPGuUq50",
-  },
-  {
-    name: "Mr. Narendra Chandra",
-    country: "Fiji",
-    treatment: "Glaucoma",
-    hospital: "The Sight Avenue",
-    location: "Delhi, India",
-    media: fijiNarendraChandra,
-  },
-  {
-    name: "Mr. Patient Fiji",
-    country: "Fiji",
-    treatment: "Specialized Care",
-    hospital: "Partner Hospital",
-    location: "India",
-    media: fijiPatient,
-  },
-  {
-    name: "Mr. Satish Chandra",
-    country: "Fiji",
-    treatment: "Eye",
-    hospital: "The Sight Avenue",
-    location: "Delhi, India",
-    media: fijiSatishChandra,
-  },
-  {
-    name: "Mr. Suresh Chand",
-    country: "Fiji",
-    treatment: "Heart Valve Surgery",
-    hospital: "Partner Hospital",
-    location: "New Delhi, India",
-    media: fijiSureshChand,
-    videoUrl: "https://www.youtube.com/watch?v=jMaLr0QkPZk",
-  },
+  { name: "Mr. Nitin Nilash Pratap", country: "Fiji", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India", media: fijiNitinPratap },
+  { name: "Mr. Sanjeet Kumar", country: "Fiji", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India", media: fijiSanjeetKumar },
+  { name: "Mrs. Bimla Wati", country: "Fiji", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India", media: fijiBimlaWati },
+  { name: "Mr. Amit Kumar", country: "Fiji", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India", media: fijiAmitKumar },
+  { name: "Mr. Keshwan Prasad", country: "Fiji", treatment: "Cardiac Surgery", hospital: "Max Super Speciality Hospital", location: "Noida Sec-128, India", media: fijiKeshwanPrasad, videoUrl: "https://www.youtube.com/watch?v=kFUijCYIHAU" },
+  { name: "Mr. Kamal Prakash Nadi", country: "Fiji", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India", media: fijiKamalPrakash, videoUrl: "https://www.youtube.com/watch?v=AjRSPGuUq50" },
+  { name: "Mr. Narendra Chandra", country: "Fiji", treatment: "Glaucoma", hospital: "The Sight Avenue", location: "Delhi, India", media: fijiNarendraChandra },
+  { name: "Mr. Patient Fiji", country: "Fiji", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India", media: fijiPatient },
+  { name: "Mr. Satish Chandra", country: "Fiji", treatment: "Eye", hospital: "The Sight Avenue", location: "Delhi, India", media: fijiSatishChandra },
+  { name: "Mr. Suresh Chand", country: "Fiji", treatment: "Heart Valve Surgery", hospital: "Partner Hospital", location: "New Delhi, India", media: fijiSureshChand, videoUrl: "https://www.youtube.com/watch?v=jMaLr0QkPZk" },
 
   // Mauritius
-  {
-    name: "Mr. Anand Kumar Chinia",
-    country: "Mauritius",
-    treatment: "Specialized Care",
-    hospital: "Partner Hospital",
-    location: "India",
-    media: mauAnandKumarChinia,
-  },
-  {
-    name: "Mr. Pravin Bagumbur",
-    country: "Mauritius",
-    treatment: "Cardiac Surgery",
-    hospital: "Partner Hospital",
-    location: "India",
-    media: mauPravinBagumbur,
-    videoUrl: "https://www.youtube.com/watch?v=YVseF9wkpao",
-  },
-  {
-    name: "Mr. Robin Bobulal",
-    country: "Mauritius",
-    treatment: "Specialized Care",
-    hospital: "Partner Hospital",
-    location: "India",
-    media: mauRobinBobulal,
-  },
-  {
-    name: "Ms. Soonita Goorbin",
-    country: "Mauritius",
-    treatment: "Specialized Care",
-    hospital: "Partner Hospital",
-    location: "India",
-    media: mauSoonitaGoorbin,
-  },
-  {
-    name: "Mauritius Patient",
-    country: "Mauritius",
-    treatment: "Specialized Care",
-    hospital: "Partner Hospital",
-    location: "India",
-    media: mauPatient2,
-  },
-  {
-    name: "Mauritius Patient",
-    country: "Mauritius",
-    treatment: "Specialized Care",
-    hospital: "Partner Hospital",
-    location: "India",
-    media: mauPatient1,
-  },
-  {
-    name: "Mr. Aziim Ramzan",
-    country: "Mauritius",
-    treatment: "Joint Surgery",
-    hospital: "Max Hospital",
-    location: "Noida, India",
-    media: mauAziimRamzan,
-    videoUrl: "https://www.youtube.com/watch?v=u--DGk3BKYk",
-  },
-  {
-    name: "Mr. Vedanand Prayag",
-    country: "Mauritius",
-    treatment: "Specialized Care",
-    hospital: "Partner Hospital",
-    location: "India",
-    media: mauVedanandPrayag,
-  },
-  {
-    name: "Mr. Sunilduth Putty",
-    country: "Mauritius",
-    treatment: "Cardiac Surgery",
-    hospital: "Max Hospital",
-    location: "Noida, India",
-    media: mauSunilduthPutty,
-    videoUrl: "https://www.youtube.com/watch?v=-byO8roa5vI",
-  },
+  { name: "Mr. Anand Kumar Chinia", country: "Mauritius", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India", media: mauAnandKumarChinia },
+  { name: "Mr. Pravin Bagumbur", country: "Mauritius", treatment: "Cardiac Surgery", hospital: "Partner Hospital", location: "India", media: mauPravinBagumbur, videoUrl: "https://www.youtube.com/watch?v=YVseF9wkpao" },
+  { name: "Mr. Robin Bobulal", country: "Mauritius", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India", media: mauRobinBobulal },
+  { name: "Ms. Soonita Goorbin", country: "Mauritius", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India", media: mauSoonitaGoorbin },
+  { name: "Mauritius Patient", country: "Mauritius", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India", media: mauPatient2 },
+  { name: "Mauritius Patient", country: "Mauritius", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India", media: mauPatient1 },
+  { name: "Mr. Aziim Ramzan", country: "Mauritius", treatment: "Joint Surgery", hospital: "Max Hospital", location: "Noida, India", media: mauAziimRamzan, videoUrl: "https://www.youtube.com/watch?v=u--DGk3BKYk" },
+  { name: "Mr. Vedanand Prayag", country: "Mauritius", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India", media: mauVedanandPrayag },
+  { name: "Mr. Sunilduth Putty", country: "Mauritius", treatment: "Cardiac Surgery", hospital: "Max Hospital", location: "Noida, India", media: mauSunilduthPutty, videoUrl: "https://www.youtube.com/watch?v=-byO8roa5vI" },
 
   // Zimbabwe
-  {
-    name: "Master Kyire",
-    country: "Zimbabwe",
-    treatment: "Specialized Care",
-    hospital: "Partner Hospital",
-    location: "India",
-    media: zimMasterKyire,
-  },
-  {
-    name: "Zimbabwe Patient",
-    country: "Zimbabwe",
-    treatment: "Specialized Care",
-    hospital: "Partner Hospital",
-    location: "India",
-    media: zimPatient2,
-  },
-  {
-    name: "Zimbabwe Patient",
-    country: "Zimbabwe",
-    treatment: "Specialized Care",
-    hospital: "Partner Hospital",
-    location: "India",
-    media: zimPatient1,
-  },
-  {
-    name: "Mr. Emanuel Nyanyiwa",
-    country: "Zimbabwe",
-    treatment: "Specialized Care",
-    hospital: "Partner Hospital",
-    location: "India",
-    media: zimEmanuelNyanyiwa,
-  },
-  {
-    name: "Mr. Esther Mazando",
-    country: "Zimbabwe",
-    treatment: "Specialized Care",
-    hospital: "Partner Hospital",
-    location: "India",
-    media: zimEstherMazando,
-  },
-  {
-    name: "Mr. Shingi Chinove",
-    country: "Zimbabwe",
-    treatment: "Specialized Care",
-    hospital: "Partner Hospital",
-    location: "India",
-    media: zimShingiChinove,
-  },
-  {
-    name: "Mr. Kamurayi Mambayo",
-    country: "Zimbabwe",
-    treatment: "Hip Replacement",
-    hospital: "Yatharth Hospital",
-    location: "Noida, India",
-    media: zimKamurayiMambayo,
-    videoUrl: "https://www.youtube.com/watch?v=FuX4pQNBNEY",
-  },
-  {
-    name: "Florence",
-    country: "Zimbabwe",
-    treatment: "Specialized Care",
-    hospital: "Partner Hospital",
-    location: "India",
-    media: zimFlorence,
-    videoUrl: "https://www.youtube.com/watch?v=2UnjdXoTSNo",
-  },
-  {
-    name: "Zimbabwe Patient",
-    country: "Zimbabwe",
-    treatment: "Specialized Care",
-    hospital: "Partner Hospital",
-    location: "India",
-    media: zimPatientCard1,
-  },
-  {
-    name: "Mrs. Eugenia",
-    country: "Zimbabwe",
-    treatment: "Specialized Care",
-    hospital: "Partner Hospital",
-    location: "India",
-    media: zimEugenia,
-  },
-  {
-    name: "Mrs. Bhunu Letitia Tambudzai",
-    country: "Zimbabwe",
-    treatment: "Specialized Care",
-    hospital: "Partner Hospital",
-    location: "India",
-    media: zimBhunuLetitia,
-  },
-  {
-    name: "Mr. Dennis Goredema",
-    country: "Zimbabwe",
-    treatment: "Specialized Care",
-    hospital: "Partner Hospital",
-    location: "India",
-    media: zimDennisGoredema,
-    videoUrl: "https://www.youtube.com/watch?v=12FGoVnCtzs",
-  },
-  {
-    name: "Zimbabwe Patient",
-    country: "Zimbabwe",
-    treatment: "Specialized Care",
-    hospital: "Partner Hospital",
-    location: "India",
-    media: zimPatientCard2,
-  },
-  {
-    name: "Mr. Christopher Muza",
-    country: "Zimbabwe",
-    treatment: "Urology",
-    hospital: "Yatharth Hospital",
-    location: "Noida, India",
-    media: zimChristopherMuza,
-  },
+  { name: "Master Kyire", country: "Zimbabwe", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India", media: zimMasterKyire },
+  { name: "Zimbabwe Patient", country: "Zimbabwe", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India", media: zimPatient2 },
+  { name: "Zimbabwe Patient", country: "Zimbabwe", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India", media: zimPatient1 },
+  { name: "Mr. Emanuel Nyanyiwa", country: "Zimbabwe", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India", media: zimEmanuelNyanyiwa },
+  { name: "Mr. Esther Mazando", country: "Zimbabwe", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India", media: zimEstherMazando },
+  { name: "Mr. Shingi Chinove", country: "Zimbabwe", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India", media: zimShingiChinove },
+  { name: "Mr. Kamurayi Mambayo", country: "Zimbabwe", treatment: "Hip Replacement", hospital: "Yatharth Hospital", location: "Noida, India", media: zimKamurayiMambayo, videoUrl: "https://www.youtube.com/watch?v=FuX4pQNBNEY" },
+  { name: "Florence", country: "Zimbabwe", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India", media: zimFlorence, videoUrl: "https://www.youtube.com/watch?v=2UnjdXoTSNo" },
+  { name: "Zimbabwe Patient", country: "Zimbabwe", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India", media: zimPatientCard1 },
+  { name: "Mrs. Eugenia", country: "Zimbabwe", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India", media: zimEugenia },
+  { name: "Mrs. Bhunu Letitia Tambudzai", country: "Zimbabwe", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India", media: zimBhunuLetitia },
+  { name: "Mr. Dennis Goredema", country: "Zimbabwe", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India", media: zimDennisGoredema, videoUrl: "https://www.youtube.com/watch?v=12FGoVnCtzs" },
+  { name: "Zimbabwe Patient", country: "Zimbabwe", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India", media: zimPatientCard2 },
+  { name: "Mr. Christopher Muza", country: "Zimbabwe", treatment: "Urology", hospital: "Yatharth Hospital", location: "Noida, India", media: zimChristopherMuza },
 
   // Other International
-  {
-    name: "Abdullah AI Mamun",
-    country: "Bangladesh",
-    treatment: "Health Checkup",
-    hospital: "Balaji Action Hospital",
-    location: "Paschim Vihar, New Delhi, India",
-    media: otherBangladeshPatient,
-  },
+  { name: "Abdullah AI Mamun", country: "Bangladesh", treatment: "Health Checkup", hospital: "Balaji Action Hospital", location: "Paschim Vihar, New Delhi, India", media: otherBangladeshPatient },
 ];
 
 const FILTERS = [
@@ -358,7 +115,7 @@ export default function PatientStoriesPage() {
   return (
     <main className="bg-[#F6F9FD] min-h-screen">
       {/* Banner Section */}
-      <div className="relative w-full h-[220px] md:h-[300px] bg-gradient-to-r from-[#053161] via-[#1B4F9C] to-[#053161] flex items-center justify-center overflow-hidden">
+      <div className="relative w-full h-[220px] md:h-[290px] bg-gradient-to-r from-[#053161] via-[#1B4F9C] to-[#053161] flex items-center justify-center overflow-hidden">
         <Image
           src={img}
           alt="Patient Success Stories Banner"
@@ -379,7 +136,7 @@ export default function PatientStoriesPage() {
         </div>
       </div>
 
-      {/* Filter & Cards Grid */}
+      {/* Filter & 3-Column Cards Grid */}
       <section className="py-12 md:py-16 px-4 md:px-8 max-w-7xl mx-auto">
         <div className="flex flex-wrap items-center justify-center gap-2.5 mb-10">
           {FILTERS.map((tab) => {
@@ -389,10 +146,10 @@ export default function PatientStoriesPage() {
                 key={tab.key}
                 type="button"
                 onClick={() => setActiveCountry(tab.key)}
-                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${
+                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-all duration-200 cursor-pointer ${
                   isActive
-                    ? "bg-[#053161] text-white border-[#053161] shadow-md"
-                    : "bg-white text-[#053161] border-[#DCE5F0] hover:border-[#1B4F9C]"
+                    ? "bg-[#053161] text-white border-[#053161] shadow-md scale-[1.02]"
+                    : "bg-white text-[#053161] border-[#DCE5F0] hover:border-[#1B4F9C] hover:bg-blue-50/60"
                 }`}
               >
                 {tab.label}
@@ -401,84 +158,86 @@ export default function PatientStoriesPage() {
           })}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredPatients.map((p, idx) => (
             <motion.article
               key={`${p.country}-${p.name}-${idx}`}
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.25, delay: Math.min(idx * 0.02, 0.25) }}
-              className="bg-white rounded-2xl border border-[#DCE5F0] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col"
+              transition={{ duration: 0.28, delay: Math.min(idx * 0.02, 0.25) }}
+              className="group relative bg-white rounded-2xl border border-[#DCE5F0] overflow-hidden shadow-sm hover:shadow-2xl hover:shadow-blue-950/10 hover:-translate-y-1.5 hover:border-[#1B4F9C]/60 transition-all duration-300 flex flex-col"
             >
-              {/* Full Horizontal Photo */}
+              {/* Horizontal Photo with Hover Zoom & Shine */}
               <div className="relative aspect-[16/10] w-full bg-slate-100 overflow-hidden">
                 <Image
                   src={p.media}
                   alt={p.name}
                   fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover object-top"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
                 />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#053161]/45 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/25 to-transparent" />
               </div>
 
-              {/* Details Body */}
-              <div className="p-6 flex-1 flex flex-col justify-between">
+              {/* Compact Details Body */}
+              <div className="p-4 flex-1 flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-[#1B4F9C] bg-[#EEF4FC] px-2.5 py-0.5 rounded-full">
+                  <div className="flex items-center justify-between gap-2 mb-1.5">
+                    <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-[#1B4F9C] bg-[#EEF4FC] px-2.5 py-0.5 rounded-full">
                       {p.country}
                     </span>
-                    <span className="text-xs font-semibold text-emerald-700">
-                      Verified Story
+                    <span className="text-[11px] font-semibold text-emerald-700">
+                      Verified
                     </span>
                   </div>
 
-                  <h2 className="text-xl font-bold text-[#053161] leading-snug mb-4">
+                  <h2 className="text-base font-bold text-[#053161] leading-snug mb-3 line-clamp-1 group-hover:text-[#1B4F9C] transition-colors">
                     {p.name}
                   </h2>
 
-                  <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-gray-700">
-                    <div>
-                      <dt className="text-xs font-semibold uppercase tracking-wide text-slate-400">
-                        Native Country
-                      </dt>
-                      <dd className="font-medium text-slate-800">{p.country}</dd>
-                    </div>
-                    <div>
-                      <dt className="text-xs font-semibold uppercase tracking-wide text-slate-400">
-                        Treatment
-                      </dt>
-                      <dd className="font-medium text-slate-800">{p.treatment}</dd>
-                    </div>
-                    <div>
-                      <dt className="text-xs font-semibold uppercase tracking-wide text-slate-400">
-                        Hospital
-                      </dt>
-                      <dd className="font-medium text-slate-800">{p.hospital}</dd>
-                    </div>
-                    <div>
-                      <dt className="text-xs font-semibold uppercase tracking-wide text-slate-400">
-                        Location
-                      </dt>
-                      <dd className="font-medium text-slate-800">{p.location}</dd>
-                    </div>
-                  </dl>
+                  <div className="space-y-1.5 text-xs text-slate-600">
+                    <p className="flex items-center gap-2 line-clamp-1">
+                      <Globe className="w-3.5 h-3.5 text-[#1B4F9C] shrink-0" />
+                      <span><strong className="text-slate-800">Country:</strong> {p.country}</span>
+                    </p>
+                    <p className="flex items-center gap-2 line-clamp-1">
+                      <Stethoscope className="w-3.5 h-3.5 text-[#1B4F9C] shrink-0" />
+                      <span><strong className="text-slate-800">Treatment:</strong> {p.treatment}</span>
+                    </p>
+                    <p className="flex items-center gap-2 line-clamp-1">
+                      <Building2 className="w-3.5 h-3.5 text-[#1B4F9C] shrink-0" />
+                      <span><strong className="text-slate-800">Hospital:</strong> {p.hospital}</span>
+                    </p>
+                    <p className="flex items-center gap-2 line-clamp-1">
+                      <MapPin className="w-3.5 h-3.5 text-[#1B4F9C] shrink-0" />
+                      <span><strong className="text-slate-800">Location:</strong> {p.location}</span>
+                    </p>
+                  </div>
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3 text-xs">
-                  <span className="text-slate-500">Facilitated by Ekam</span>
-
+                {/* Watch Video Button on Every Card */}
+                <div className="mt-4 pt-3 border-t border-slate-100">
                   {p.videoUrl ? (
                     <a
                       href={p.videoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#053161] hover:bg-[#1B4F9C] text-white font-semibold transition-colors"
+                      className="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-[#053161] group-hover:bg-[#1B4F9C] text-white text-xs font-semibold transition-all duration-300 shadow-xs"
                     >
-                      <span>▶ Watch Video</span>
+                      <Play className="w-3.5 h-3.5 fill-current" />
+                      <span>Watch Video</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </a>
                   ) : (
-                    <span className="text-slate-400 font-medium">Photo Story</span>
+                    <Link
+                      href={DEFAULT_VIDEO_GALLERY_URL}
+                      className="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-[#EEF4FC] hover:bg-[#053161] text-[#053161] hover:text-white text-xs font-semibold transition-all duration-300"
+                    >
+                      <Play className="w-3.5 h-3.5" />
+                      <span>Watch Video</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </Link>
                   )}
                 </div>
               </div>
