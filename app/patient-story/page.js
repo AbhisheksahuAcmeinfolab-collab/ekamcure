@@ -50,46 +50,284 @@ import otherBangladeshPatient from "../../assets/gallery/otherinternationalpatie
 
 const PATIENTS = [
   // Fiji
-  { name: "Mr. Nitin Nilash Pratap", country: "Fiji", media: fijiNitinPratap },
-  { name: "Mr. Sanjeet Kumar", country: "Fiji", media: fijiSanjeetKumar },
-  { name: "Mrs. Bimla Wati", country: "Fiji", media: fijiBimlaWati },
-  { name: "Mr. Amit Kumar", country: "Fiji", media: fijiAmitKumar },
-  { name: "Mr. Keshwan Prasad", country: "Fiji", media: fijiKeshwanPrasad },
-  { name: "Mr. Kamal Prakash Nadi", country: "Fiji", media: fijiKamalPrakash },
-  { name: "Mr. Narendra Chandra", country: "Fiji", media: fijiNarendraChandra },
-  { name: "Mr. Patient Fiji", country: "Fiji", media: fijiPatient },
-  { name: "Mr. Satish Chandra", country: "Fiji", media: fijiSatishChandra },
-  { name: "Mr. Suresh Chand", country: "Fiji", media: fijiSureshChand },
+  {
+    name: "Mr. Nitin Nilash Pratap",
+    country: "Fiji",
+    treatment: "Specialized Care",
+    hospital: "Partner Hospital",
+    location: "India",
+    media: fijiNitinPratap,
+  },
+  {
+    name: "Mr. Sanjeet Kumar",
+    country: "Fiji",
+    treatment: "Specialized Care",
+    hospital: "Partner Hospital",
+    location: "India",
+    media: fijiSanjeetKumar,
+  },
+  {
+    name: "Mrs. Bimla Wati",
+    country: "Fiji",
+    treatment: "Specialized Care",
+    hospital: "Partner Hospital",
+    location: "India",
+    media: fijiBimlaWati,
+  },
+  {
+    name: "Mr. Amit Kumar",
+    country: "Fiji",
+    treatment: "Specialized Care",
+    hospital: "Partner Hospital",
+    location: "India",
+    media: fijiAmitKumar,
+  },
+  {
+    name: "Mr. Keshwan Prasad",
+    country: "Fiji",
+    treatment: "Cardiac Surgery",
+    hospital: "Max Super Speciality Hospital",
+    location: "Noida Sec-128, India",
+    media: fijiKeshwanPrasad,
+  },
+  {
+    name: "Mr. Kamal Prakash Nadi",
+    country: "Fiji",
+    treatment: "Specialized Care",
+    hospital: "Partner Hospital",
+    location: "India",
+    media: fijiKamalPrakash,
+  },
+  {
+    name: "Mr. Narendra Chandra",
+    country: "Fiji",
+    treatment: "Glaucoma",
+    hospital: "The Sight Avenue",
+    location: "Delhi, India",
+    media: fijiNarendraChandra,
+  },
+  {
+    name: "Mr. Patient Fiji",
+    country: "Fiji",
+    treatment: "Specialized Care",
+    hospital: "Partner Hospital",
+    location: "India",
+    media: fijiPatient,
+  },
+  {
+    name: "Mr. Satish Chandra",
+    country: "Fiji",
+    treatment: "Eye",
+    hospital: "The Sight Avenue",
+    location: "Delhi, India",
+    media: fijiSatishChandra,
+  },
+  {
+    name: "Mr. Suresh Chand",
+    country: "Fiji",
+    treatment: "Specialized Care",
+    hospital: "Partner Hospital",
+    location: "India",
+    media: fijiSureshChand,
+  },
 
   // Mauritius
-  { name: "Mr. Anand Kumar Chinia", country: "Mauritius", media: mauAnandKumarChinia },
-  { name: "Mr. Pravin Bagumbur", country: "Mauritius", media: mauPravinBagumbur },
-  { name: "Mr. Robin Bobulal", country: "Mauritius", media: mauRobinBobulal },
-  { name: "Ms. Soonita Goorbin", country: "Mauritius", media: mauSoonitaGoorbin },
-  { name: "Mauritius Patient", country: "Mauritius", media: mauPatient2 },
-  { name: "Mauritius Patient", country: "Mauritius", media: mauPatient1 },
-  { name: "Mr. Aziim Ramzan", country: "Mauritius", media: mauAziimRamzan },
-  { name: "Mr. Vedanand Prayag", country: "Mauritius", media: mauVedanandPrayag },
-  { name: "Mr. Sunilduth Putty", country: "Mauritius", media: mauSunilduthPutty },
+  {
+    name: "Mr. Anand Kumar Chinia",
+    country: "Mauritius",
+    treatment: "Specialized Care",
+    hospital: "Partner Hospital",
+    location: "India",
+    media: mauAnandKumarChinia,
+  },
+  {
+    name: "Mr. Pravin Bagumbur",
+    country: "Mauritius",
+    treatment: "Specialized Care",
+    hospital: "Partner Hospital",
+    location: "India",
+    media: mauPravinBagumbur,
+  },
+  {
+    name: "Mr. Robin Bobulal",
+    country: "Mauritius",
+    treatment: "Specialized Care",
+    hospital: "Partner Hospital",
+    location: "India",
+    media: mauRobinBobulal,
+  },
+  {
+    name: "Ms. Soonita Goorbin",
+    country: "Mauritius",
+    treatment: "Specialized Care",
+    hospital: "Partner Hospital",
+    location: "India",
+    media: mauSoonitaGoorbin,
+  },
+  {
+    name: "Mauritius Patient",
+    country: "Mauritius",
+    treatment: "Specialized Care",
+    hospital: "Partner Hospital",
+    location: "India",
+    media: mauPatient2,
+  },
+  {
+    name: "Mauritius Patient",
+    country: "Mauritius",
+    treatment: "Specialized Care",
+    hospital: "Partner Hospital",
+    location: "India",
+    media: mauPatient1,
+  },
+  {
+    name: "Mr. Aziim Ramzan",
+    country: "Mauritius",
+    treatment: "Joint Surgery",
+    hospital: "Max Hospital",
+    location: "Noida, India",
+    media: mauAziimRamzan,
+  },
+  {
+    name: "Mr. Vedanand Prayag",
+    country: "Mauritius",
+    treatment: "Specialized Care",
+    hospital: "Partner Hospital",
+    location: "India",
+    media: mauVedanandPrayag,
+  },
+  {
+    name: "Mr. Sunilduth Putty",
+    country: "Mauritius",
+    treatment: "Cardiac Surgery",
+    hospital: "Max Hospital",
+    location: "Noida, India",
+    media: mauSunilduthPutty,
+  },
 
   // Zimbabwe
-  { name: "Master Kyire", country: "Zimbabwe", media: zimMasterKyire },
-  { name: "Zimbabwe Patient", country: "Zimbabwe", media: zimPatient2 },
-  { name: "Zimbabwe Patient", country: "Zimbabwe", media: zimPatient1 },
-  { name: "Mr. Emanuel Nyanyiwa", country: "Zimbabwe", media: zimEmanuelNyanyiwa },
-  { name: "Mr. Esther Mazando", country: "Zimbabwe", media: zimEstherMazando },
-  { name: "Mr. Shingi Chinove", country: "Zimbabwe", media: zimShingiChinove },
-  { name: "Mr. Kamurayi Mambayo", country: "Zimbabwe", media: zimKamurayiMambayo },
-  { name: "Florence", country: "Zimbabwe", media: zimFlorence },
-  { name: "Zimbabwe Patient", country: "Zimbabwe", media: zimPatientCard1 },
-  { name: "Mrs. Eugenia", country: "Zimbabwe", media: zimEugenia },
-  { name: "Mrs. Bhunu Letitia Tambudzai", country: "Zimbabwe", media: zimBhunuLetitia },
-  { name: "Mr. Dennis Goredema", country: "Zimbabwe", media: zimDennisGoredema },
-  { name: "Zimbabwe Patient", country: "Zimbabwe", media: zimPatientCard2 },
-  { name: "Mr. Christopher Muza", country: "Zimbabwe", media: zimChristopherMuza },
+  {
+    name: "Master Kyire",
+    country: "Zimbabwe",
+    treatment: "Specialized Care",
+    hospital: "Partner Hospital",
+    location: "India",
+    media: zimMasterKyire,
+  },
+  {
+    name: "Zimbabwe Patient",
+    country: "Zimbabwe",
+    treatment: "Specialized Care",
+    hospital: "Partner Hospital",
+    location: "India",
+    media: zimPatient2,
+  },
+  {
+    name: "Zimbabwe Patient",
+    country: "Zimbabwe",
+    treatment: "Specialized Care",
+    hospital: "Partner Hospital",
+    location: "India",
+    media: zimPatient1,
+  },
+  {
+    name: "Mr. Emanuel Nyanyiwa",
+    country: "Zimbabwe",
+    treatment: "Specialized Care",
+    hospital: "Partner Hospital",
+    location: "India",
+    media: zimEmanuelNyanyiwa,
+  },
+  {
+    name: "Mr. Esther Mazando",
+    country: "Zimbabwe",
+    treatment: "Specialized Care",
+    hospital: "Partner Hospital",
+    location: "India",
+    media: zimEstherMazando,
+  },
+  {
+    name: "Mr. Shingi Chinove",
+    country: "Zimbabwe",
+    treatment: "Specialized Care",
+    hospital: "Partner Hospital",
+    location: "India",
+    media: zimShingiChinove,
+  },
+  {
+    name: "Mr. Kamurayi Mambayo",
+    country: "Zimbabwe",
+    treatment: "Hip Replacement",
+    hospital: "Yatharth Hospital",
+    location: "Noida, India",
+    media: zimKamurayiMambayo,
+  },
+  {
+    name: "Florence",
+    country: "Zimbabwe",
+    treatment: "Specialized Care",
+    hospital: "Partner Hospital",
+    location: "India",
+    media: zimFlorence,
+  },
+  {
+    name: "Zimbabwe Patient",
+    country: "Zimbabwe",
+    treatment: "Specialized Care",
+    hospital: "Partner Hospital",
+    location: "India",
+    media: zimPatientCard1,
+  },
+  {
+    name: "Mrs. Eugenia",
+    country: "Zimbabwe",
+    treatment: "Specialized Care",
+    hospital: "Partner Hospital",
+    location: "India",
+    media: zimEugenia,
+  },
+  {
+    name: "Mrs. Bhunu Letitia Tambudzai",
+    country: "Zimbabwe",
+    treatment: "Specialized Care",
+    hospital: "Partner Hospital",
+    location: "India",
+    media: zimBhunuLetitia,
+  },
+  {
+    name: "Mr. Dennis Goredema",
+    country: "Zimbabwe",
+    treatment: "Specialized Care",
+    hospital: "Partner Hospital",
+    location: "India",
+    media: zimDennisGoredema,
+  },
+  {
+    name: "Zimbabwe Patient",
+    country: "Zimbabwe",
+    treatment: "Specialized Care",
+    hospital: "Partner Hospital",
+    location: "India",
+    media: zimPatientCard2,
+  },
+  {
+    name: "Mr. Christopher Muza",
+    country: "Zimbabwe",
+    treatment: "Urology",
+    hospital: "Yatharth Hospital",
+    location: "Noida, India",
+    media: zimChristopherMuza,
+  },
 
   // Other International
-  { name: "International Patient", country: "Other International", media: otherBangladeshPatient },
+  {
+    name: "Abdullah AI Mamun",
+    country: "Bangladesh",
+    treatment: "Health Checkup",
+    hospital: "Balaji Action Hospital",
+    location: "Paschim Vihar, New Delhi, India",
+    media: otherBangladeshPatient,
+  },
 ];
 
 const FILTERS = [
@@ -97,7 +335,7 @@ const FILTERS = [
   { key: "Fiji", label: "Fiji" },
   { key: "Mauritius", label: "Mauritius" },
   { key: "Zimbabwe", label: "Zimbabwe" },
-  { key: "Other International", label: "Other International" },
+  { key: "Bangladesh", label: "Other International" },
 ];
 
 export default function PatientStoriesPage() {
@@ -154,22 +392,22 @@ export default function PatientStoriesPage() {
           })}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {filteredPatients.map((p, idx) => (
             <motion.article
               key={`${p.country}-${p.name}-${idx}`}
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.25, delay: Math.min(idx * 0.02, 0.25) }}
-              className="bg-white rounded-2xl border border-[#DCE5F0] overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col"
+              className="bg-white rounded-2xl border border-[#DCE5F0] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col sm:flex-row"
             >
-              <div className="relative aspect-[4/3] w-full bg-slate-100 overflow-hidden">
+              <div className="relative w-full sm:w-48 h-52 sm:h-auto shrink-0 bg-slate-100">
                 <Image
                   src={p.media}
                   alt={p.name}
                   fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover hover:scale-105 transition-transform duration-500"
+                  sizes="(max-width: 640px) 100vw, 192px"
+                  className="object-cover"
                 />
               </div>
 
@@ -178,9 +416,24 @@ export default function PatientStoriesPage() {
                   <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-[#1B4F9C] bg-[#EEF4FC] px-2.5 py-0.5 rounded-full mb-2">
                     {p.country}
                   </span>
-                  <h2 className="text-lg font-bold text-[#053161] leading-snug">
+                  <h2 className="text-lg font-bold text-[#053161] leading-snug mb-3">
                     {p.name}
                   </h2>
+
+                  <ul className="text-sm text-gray-700 space-y-1.5">
+                    <li>
+                      <strong className="text-[#053161]">Native Country:</strong> {p.country}
+                    </li>
+                    <li>
+                      <strong className="text-[#053161]">Treatment:</strong> {p.treatment}
+                    </li>
+                    <li>
+                      <strong className="text-[#053161]">Hospital:</strong> {p.hospital}
+                    </li>
+                    <li>
+                      <strong className="text-[#053161]">Location:</strong> {p.location}
+                    </li>
+                  </ul>
                 </div>
 
                 <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
