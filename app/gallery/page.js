@@ -2,10 +2,23 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import Link from "next/link";
+import {
+  ChevronLeft,
+  ChevronRight,
+  X,
+  Play,
+  ArrowUpRight,
+  MapPin,
+  Building2,
+  Stethoscope,
+  Globe,
+} from "lucide-react";
 
 // Banner image
 import img from "../../assets/recent/Gallery 1.webp";
+
+const DEFAULT_VIDEO_GALLERY_URL = "/video";
 
 // ===== 1. FIJI FOLDER IMPORTS (../../assets/gallery/fiji/...) =====
 import fijiNitinPratap from "../../assets/gallery/fiji/Mr. Nitin Nilash Pratap.png";
@@ -19,7 +32,6 @@ import fijiPatient from "../../assets/gallery/fiji/Mr. Patient Fiji.png";
 import fijiSatishChandra from "../../assets/gallery/fiji/Mr. Satish Chandra.png";
 import fijiSureshChand from "../../assets/gallery/fiji/Mr. Suresh Chand.png";
 
-
 // ===== 2. MAURITIUS FOLDER IMPORTS (../../assets/gallery/mauritius/...) =====
 import mauAnandKumarChinia from "../../assets/gallery/mauritius/Mr. Anand Kumar Chinia.png";
 import mauPravinBagumbur from "../../assets/gallery/mauritius/Mr. PRAVIN BAGUMBUR.png";
@@ -30,7 +42,6 @@ import mauPatient1 from "../../assets/gallery/mauritius/Mr. Mauritius.png";
 import mauAziimRamzan from "../../assets/gallery/mauritius/Mr. Aziim Ramzan.png";
 import mauVedanandPrayag from "../../assets/gallery/mauritius/Mr. Vedanand Prayag.png";
 import mauSunilduthPutty from "../../assets/gallery/mauritius/Mr. Sunilduth Putty.png";
-
 
 // ===== 3. ZIMBABWE FOLDER IMPORTS (../../assets/gallery/zimbabwe/...) =====
 import zimMasterKyire from "../../assets/gallery/zimbabwe/Master Kyire.png";
@@ -53,46 +64,46 @@ import otherSample from "../../assets/gallery/otherinternationalpatient/Banglade
 
 const GALLERY_DATA = {
   fiji: [
-    { src: fijiNitinPratap, title: "Mr. Nitin Nilash Pratap", country: "Fiji" },
-    { src: fijiSanjeetKumar, title: "Mr. Sanjeet Kumar", country: "Fiji" },
-    { src: fijiBimlaWati, title: "Mrs. Bimla Wati", country: "Fiji" },
-    { src: fijiAmitKumar, title: "Mr. Amit Kumar", country: "Fiji" },
-    { src: fijiKeshwanPrasad, title: "Mr. Keshwan Prasad", country: "Fiji" },
-    { src: fijiKamalPrakash, title: "Mr. Kamal Prakash Nadi", country: "Fiji" },
-    { src: fijiNarendraChandra, title: "Mr. Narendra Chandra", country: "Fiji" },
-    { src: fijiPatient, title: "Mr. Patient Fiji", country: "Fiji" },
-    { src: fijiSatishChandra, title: "Mr. Satish Chandra", country: "Fiji" },
-    { src: fijiSureshChand, title: "Mr. Suresh Chand", country: "Fiji" },  
+    { src: fijiNitinPratap, title: "Mr. Nitin Nilash Pratap", country: "Fiji", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India" },
+    { src: fijiSanjeetKumar, title: "Mr. Sanjeet Kumar", country: "Fiji", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India" },
+    { src: fijiBimlaWati, title: "Mrs. Bimla Wati", country: "Fiji", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India" },
+    { src: fijiAmitKumar, title: "Mr. Amit Kumar", country: "Fiji", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India" },
+    { src: fijiKeshwanPrasad, title: "Mr. Keshwan Prasad", country: "Fiji", treatment: "Cardiac Surgery", hospital: "Max Super Speciality Hospital", location: "Noida Sec-128, India", videoUrl: "https://www.youtube.com/watch?v=kFUijCYIHAU" },
+    { src: fijiKamalPrakash, title: "Mr. Kamal Prakash Nadi", country: "Fiji", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India", videoUrl: "https://www.youtube.com/watch?v=AjRSPGuUq50" },
+    { src: fijiNarendraChandra, title: "Mr. Narendra Chandra", country: "Fiji", treatment: "Glaucoma", hospital: "The Sight Avenue", location: "Delhi, India" },
+    { src: fijiPatient, title: "Mr. Patient Fiji", country: "Fiji", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India" },
+    { src: fijiSatishChandra, title: "Mr. Satish Chandra", country: "Fiji", treatment: "Eye", hospital: "The Sight Avenue", location: "Delhi, India" },
+    { src: fijiSureshChand, title: "Mr. Suresh Chand", country: "Fiji", treatment: "Heart Valve Surgery", hospital: "Partner Hospital", location: "New Delhi, India", videoUrl: "https://www.youtube.com/watch?v=jMaLr0QkPZk" },
   ],
   mauritius: [
-    { src: mauAnandKumarChinia, title: "Mr. Anand Kumar Chinia", country: "Mauritius" },
-    { src: mauPravinBagumbur, title: "Mr. Pravin Bagumbur", country: "Mauritius" },
-    { src: mauRobinBobulal, title: "Mr. Robin Bobulal", country: "Mauritius" },
-    { src: mauSoonitaGoorbin, title: "Ms. Soonita Goorbin", country: "Mauritius" },
-    { src: mauPatient2, title: "Mauritius Patient", country: "Mauritius" },
-    { src: mauPatient1, title: "Mauritius Patient", country: "Mauritius" },
-    { src: mauAziimRamzan, title: "Mr. Aziim Ramzan", country: "Mauritius" },
-    { src: mauVedanandPrayag, title: "Mr. Vedanand Prayag", country: "Mauritius" },
-    { src: mauSunilduthPutty, title: "Mr. Sunilduth Putty", country: "Mauritius" },
+    { src: mauAnandKumarChinia, title: "Mr. Anand Kumar Chinia", country: "Mauritius", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India" },
+    { src: mauPravinBagumbur, title: "Mr. Pravin Bagumbur", country: "Mauritius", treatment: "Cardiac Surgery", hospital: "Partner Hospital", location: "India", videoUrl: "https://www.youtube.com/watch?v=YVseF9wkpao" },
+    { src: mauRobinBobulal, title: "Mr. Robin Bobulal", country: "Mauritius", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India" },
+    { src: mauSoonitaGoorbin, title: "Ms. Soonita Goorbin", country: "Mauritius", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India" },
+    { src: mauPatient2, title: "Mauritius Patient", country: "Mauritius", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India" },
+    { src: mauPatient1, title: "Mauritius Patient", country: "Mauritius", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India" },
+    { src: mauAziimRamzan, title: "Mr. Aziim Ramzan", country: "Mauritius", treatment: "Joint Surgery", hospital: "Max Hospital", location: "Noida, India", videoUrl: "https://www.youtube.com/watch?v=u--DGk3BKYk" },
+    { src: mauVedanandPrayag, title: "Mr. Vedanand Prayag", country: "Mauritius", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India" },
+    { src: mauSunilduthPutty, title: "Mr. Sunilduth Putty", country: "Mauritius", treatment: "Cardiac Surgery", hospital: "Max Hospital", location: "Noida, India", videoUrl: "https://www.youtube.com/watch?v=-byO8roa5vI" },
   ],
   zimbabwe: [
-    { src: zimMasterKyire, title: "Master Kyire", country: "Zimbabwe" },
-    { src: zimPatient2, title: "Zimbabwe Patient", country: "Zimbabwe" },
-    { src: zimPatient1, title: "Zimbabwe Patient", country: "Zimbabwe" },
-    { src: zimEmanuelNyanyiwa, title: "Mr. Emanuel Nyanyiwa", country: "Zimbabwe" },
-    { src: zimEstherMazando, title: "Mr. Esther Mazando", country: "Zimbabwe" },
-    { src: zimShingiChinove, title: "Mr. Shingi Chinove", country: "Zimbabwe" },
-    { src: zimKamurayiMambayo, title: "Mr. Kamurayi Mambayo", country: "Zimbabwe" },
-    { src: zimFlorence, title: "Florence", country: "Zimbabwe" },
-    { src: zimPatientCard1, title: "Zimbabwe Patient", country: "Zimbabwe" },
-    { src: zimEugenia, title: "Mrs. Eugenia", country: "Zimbabwe" },
-    { src: zimBhunuLetitia, title: "Mrs. Bhunu Letitia Tambudzai", country: "Zimbabwe" },
-    { src: zimDennisGoredema, title: "Mr. Dennis Goredema", country: "Zimbabwe" },
-    { src: zimPatientCard2, title: "Zimbabwe Patient", country: "Zimbabwe" },
-    { src: zimChristopherMuza, title: "Mr. Christopher Muza", country: "Zimbabwe" },
+    { src: zimMasterKyire, title: "Master Kyire", country: "Zimbabwe", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India" },
+    { src: zimPatient2, title: "Zimbabwe Patient", country: "Zimbabwe", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India" },
+    { src: zimPatient1, title: "Zimbabwe Patient", country: "Zimbabwe", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India" },
+    { src: zimEmanuelNyanyiwa, title: "Mr. Emanuel Nyanyiwa", country: "Zimbabwe", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India" },
+    { src: zimEstherMazando, title: "Mr. Esther Mazando", country: "Zimbabwe", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India" },
+    { src: zimShingiChinove, title: "Mr. Shingi Chinove", country: "Zimbabwe", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India" },
+    { src: zimKamurayiMambayo, title: "Mr. Kamurayi Mambayo", country: "Zimbabwe", treatment: "Hip Replacement", hospital: "Yatharth Hospital", location: "Noida, India", videoUrl: "https://www.youtube.com/watch?v=FuX4pQNBNEY" },
+    { src: zimFlorence, title: "Florence", country: "Zimbabwe", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India", videoUrl: "https://www.youtube.com/watch?v=2UnjdXoTSNo" },
+    { src: zimPatientCard1, title: "Zimbabwe Patient", country: "Zimbabwe", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India" },
+    { src: zimEugenia, title: "Mrs. Eugenia", country: "Zimbabwe", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India" },
+    { src: zimBhunuLetitia, title: "Mrs. Bhunu Letitia Tambudzai", country: "Zimbabwe", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India" },
+    { src: zimDennisGoredema, title: "Mr. Dennis Goredema", country: "Zimbabwe", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India", videoUrl: "https://www.youtube.com/watch?v=12FGoVnCtzs" },
+    { src: zimPatientCard2, title: "Zimbabwe Patient", country: "Zimbabwe", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India" },
+    { src: zimChristopherMuza, title: "Mr. Christopher Muza", country: "Zimbabwe", treatment: "Urology", hospital: "Yatharth Hospital", location: "Noida, India" },
   ],
   other: [
-    { src: otherSample, title: "International Patient", country: "Other International" },
+    { src: otherSample, title: "Abdullah AI Mamun", country: "Bangladesh", treatment: "Health Checkup", hospital: "Balaji Action Hospital", location: "Paschim Vihar, New Delhi, India" },
   ],
 };
 
@@ -157,7 +168,7 @@ export default function PhotoGallery() {
   return (
     <main className="bg-[#F6F9FD] min-h-screen">
       {/* ===== HERO BANNER SECTION ===== */}
-      <div className="relative w-full h-[240px] md:h-[320px] bg-gradient-to-r from-[#053161] via-[#1B4F9C] to-[#053161] flex items-center justify-center overflow-hidden">
+      <div className="relative w-full h-[220px] md:h-[290px] bg-gradient-to-r from-[#053161] via-[#1B4F9C] to-[#053161] flex items-center justify-center overflow-hidden">
         <Image
           src={img}
           alt="Photo Gallery Banner"
@@ -172,17 +183,17 @@ export default function PhotoGallery() {
           <h1 className="text-3xl md:text-5xl font-bold text-white tracking-tight">
             Gallery
           </h1>
-          <p className="text-white/80 text-sm md:text-base mt-3 leading-relaxed font-light">
+          <p className="text-white/85 text-sm md:text-base mt-2.5 leading-relaxed font-light">
             Glimpses of recovery moments, doctor consultations, and medical support experiences of our global patients in India.
           </p>
         </div>
       </div>
 
-      {/* ===== FILTER TABS & PHOTO GRID SECTION ===== */}
+      {/* ===== FILTER TABS & 3-COLUMN DETAILED GRID ===== */}
       <section className="py-12 md:py-16">
         <div className="max-w-7xl mx-auto px-4 md:px-8">
           {/* Country Filter Pills */}
-          <div className="flex flex-wrap items-center justify-center gap-2.5 md:gap-3 mb-10">
+          <div className="flex flex-wrap items-center justify-center gap-2.5 mb-10">
             {FILTER_TABS.map((tab) => {
               const isActive = activeFilter === tab.key;
               return (
@@ -190,13 +201,13 @@ export default function PhotoGallery() {
                   key={tab.key}
                   type="button"
                   onClick={() => handleFilterChange(tab.key)}
-                  className={`px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer flex items-center gap-2 border ${
+                  className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer border ${
                     isActive
                       ? "bg-[#053161] text-white border-[#053161] shadow-md scale-[1.02]"
-                      : "bg-white text-[#053161] border-[#DCE5F0] hover:border-[#1B4F9C] hover:bg-blue-50/50"
+                      : "bg-white text-[#053161] border-[#DCE5F0] hover:border-[#1B4F9C] hover:bg-blue-50/60"
                   }`}
                 >
-                  <span>{tab.label}</span>
+                  {tab.label}
                 </button>
               );
             })}
@@ -213,37 +224,114 @@ export default function PhotoGallery() {
             </p>
           </div>
 
-          {/* Cards Grid or Empty State */}
+          {/* 3-Column Detailed Cards Grid */}
           {visibleImages.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {visibleImages.map((item, i) => (
-                <motion.div
+                <motion.article
                   key={`${activeFilter}-${item.title}-${i}`}
-                  onClick={() => setSelectedIndex(i)}
-                  className="group bg-white rounded-2xl overflow-hidden border border-[#E1E8F0] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer"
+                  className="group relative bg-white rounded-2xl overflow-hidden border border-[#DCE5F0] shadow-sm hover:shadow-2xl hover:shadow-blue-950/10 hover:-translate-y-1.5 hover:border-[#1B4F9C]/60 transition-all duration-300 flex flex-col"
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.25, delay: Math.min(i * 0.02, 0.3) }}
+                  transition={{ duration: 0.28, delay: Math.min(i * 0.02, 0.25) }}
                 >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-gray-100">
+                  {/* Clickable Horizontal Photo */}
+                  <div
+                    onClick={() => setSelectedIndex(i)}
+                    className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100 cursor-pointer"
+                  >
                     <Image
                       src={item.src}
                       alt={item.title}
                       fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
                     />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#053161]/45 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                    <div className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/25 to-transparent" />
                   </div>
-                  <div className="p-4 bg-white border-t border-gray-100">
-                    <p className="text-[#053161] font-semibold text-sm line-clamp-1 text-center">
-                      {item.title}
-                    </p>
+
+                  {/* Detailed Body */}
+                  <div className="p-4 flex-1 flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-1.5">
+                        <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-[#1B4F9C] bg-[#EEF4FC] px-2.5 py-0.5 rounded-full">
+                          {item.country}
+                        </span>
+                        <span className="text-[11px] font-semibold text-emerald-700">
+                          Verified
+                        </span>
+                      </div>
+
+                      <h3
+                        onClick={() => setSelectedIndex(i)}
+                        className="text-base font-bold text-[#053161] leading-snug mb-3 line-clamp-1 group-hover:text-[#1B4F9C] transition-colors cursor-pointer"
+                      >
+                        {item.title}
+                      </h3>
+
+                      <div className="space-y-1.5 text-xs text-slate-600">
+                        <p className="flex items-center gap-2 line-clamp-1">
+                          <Globe className="w-3.5 h-3.5 text-[#1B4F9C] shrink-0" />
+                          <span>
+                            <strong className="text-slate-800">Country:</strong>{" "}
+                            {item.country}
+                          </span>
+                        </p>
+                        <p className="flex items-center gap-2 line-clamp-1">
+                          <Stethoscope className="w-3.5 h-3.5 text-[#1B4F9C] shrink-0" />
+                          <span>
+                            <strong className="text-slate-800">Treatment:</strong>{" "}
+                            {item.treatment}
+                          </span>
+                        </p>
+                        <p className="flex items-center gap-2 line-clamp-1">
+                          <Building2 className="w-3.5 h-3.5 text-[#1B4F9C] shrink-0" />
+                          <span>
+                            <strong className="text-slate-800">Hospital:</strong>{" "}
+                            {item.hospital}
+                          </span>
+                        </p>
+                        <p className="flex items-center gap-2 line-clamp-1">
+                          <MapPin className="w-3.5 h-3.5 text-[#1B4F9C] shrink-0" />
+                          <span>
+                            <strong className="text-slate-800">Location:</strong>{" "}
+                            {item.location}
+                          </span>
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Watch Video Button */}
+                    <div className="mt-4 pt-3 border-t border-slate-100">
+                      {item.videoUrl ? (
+                        <a
+                          href={item.videoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-[#053161] group-hover:bg-[#1B4F9C] text-white text-xs font-semibold transition-all duration-300 shadow-xs"
+                        >
+                          <Play className="w-3.5 h-3.5 fill-current" />
+                          <span>Watch Video</span>
+                          <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        </a>
+                      ) : (
+                        <Link
+                          href={DEFAULT_VIDEO_GALLERY_URL}
+                          className="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-[#EEF4FC] hover:bg-[#053161] text-[#053161] hover:text-white text-xs font-semibold transition-all duration-300"
+                        >
+                          <Play className="w-3.5 h-3.5" />
+                          <span>Watch Video</span>
+                          <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        </Link>
+                      )}
+                    </div>
                   </div>
-                </motion.div>
+                </motion.article>
               ))}
             </div>
           ) : (
-            <div className="bg-white rounded-2xl border border-[#E1E8F0] p-12 text-center max-w-xl mx-auto shadow-xs">
+            <div className="bg-white rounded-2xl border border-[#DCE5F0] p-12 text-center max-w-xl mx-auto shadow-xs">
               <p className="text-[#053161] font-bold text-lg">
                 Photos Coming Soon
               </p>
@@ -316,7 +404,7 @@ export default function PhotoGallery() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.94 }}
                 transition={{ duration: 0.2 }}
-                className="relative w-full h-[70vh] md:h-[80vh]"
+                className="relative w-full h-[65vh] md:h-[75vh]"
               >
                 <Image
                   src={visibleImages[selectedIndex].src}
@@ -327,12 +415,15 @@ export default function PhotoGallery() {
                 />
               </motion.div>
 
-              {/* Title & Counter */}
+              {/* Title, Details & Counter */}
               <div className="mt-4 text-center">
                 <p className="text-white text-base md:text-lg font-medium">
                   {visibleImages[selectedIndex].title} ({visibleImages[selectedIndex].country})
                 </p>
-                <p className="text-white/60 text-xs mt-1">
+                <p className="text-white/75 text-xs md:text-sm mt-1">
+                  {visibleImages[selectedIndex].treatment} • {visibleImages[selectedIndex].hospital}, {visibleImages[selectedIndex].location}
+                </p>
+                <p className="text-white/50 text-xs mt-1">
                   {selectedIndex + 1} / {visibleImages.length}
                 </p>
               </div>
