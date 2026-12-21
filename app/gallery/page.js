@@ -64,7 +64,7 @@ import otherSample from "../../assets/gallery/otherinternationalpatient/Banglade
 
 const GALLERY_DATA = {
   fiji: [
-    { src: fijiNitinPratap, title: "Mr. Nitin Nilash Pratap", country: "Fiji", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India" },
+    { src: fijiNitinPratap, title: "Mr. Nitin Nilesh Pratap", country: "Fiji", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India" },
     { src: fijiSanjeetKumar, title: "Mr. Sanjeet Kumar", country: "Fiji", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India" },
     { src: fijiBimlaWati, title: "Mrs. Bimla Wati", country: "Fiji", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India" },
     { src: fijiAmitKumar, title: "Mr. Amit Kumar", country: "Fiji", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India" },
