@@ -32,8 +32,8 @@ export default function Footer() {
     {
       icon: MdPhone,
       label: "24/7 Helpline",
-      text: "(+91) 9990205353",
-      href: "tel:+919990205353",
+      text: "(+91) 9999107910",
+      href: "tel:+919999107910",
     },
   ];
 
@@ -84,7 +84,7 @@ export default function Footer() {
               </Link>
 
               <p className="text-sm text-gray-300 leading-relaxed max-w-md">
-                Ekam Cure is a trusted healthcare facilitator connecting international patients with world-class hospitals, renowned specialists, and personalized care across India.
+                Ekam is a trusted healthcare facilitator connecting international patients with world-class hospitals, renowned specialists, and personalized care across India.
               </p>
 
               <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="inline-block">
@@ -235,7 +235,7 @@ export default function Footer() {
 
       {/* WhatsApp Floating Button */}
       <a
-        href="https://wa.me/919990205353"
+        href="https://wa.me/919999107910"
         target="_blank"
         rel="noopener noreferrer"
         className="hidden md:flex fixed bottom-6 right-6 z-50 items-center justify-center w-14 h-14 bg-[#25D366] hover:bg-[#20ba5a] text-white rounded-full shadow-2xl hover:scale-110 transition-all duration-300 group"
