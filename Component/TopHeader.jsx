@@ -13,7 +13,7 @@ export default function TopHeader() {
         <div className="flex items-center gap-3">
           {/* WhatsApp Green Pill Button */}
           <a
-            href="https://wa.me/919990205353"
+            href="https://wa.me/919999107910"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-2 px-4.5 py-1.5 rounded-full bg-[#25D366] hover:bg-[#20ba5a] text-white font-semibold text-sm shadow-md transition-transform hover:scale-105"
@@ -76,7 +76,7 @@ export default function TopHeader() {
           </a>
 
           <a
-            href="https://wa.me/919990205353"
+            href="https://wa.me/919999107910"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-full bg-[#25D366] text-white font-semibold text-xs shadow-sm flex-1"
