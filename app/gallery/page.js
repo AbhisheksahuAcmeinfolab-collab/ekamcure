@@ -64,13 +64,13 @@ import otherSample from "../../assets/gallery/otherinternationalpatient/Banglade
 
 const GALLERY_DATA = {
   fiji: [
-    { src: fijiNitinPratap, title: "Mr. Nitin Nilesh Pratap", country: "Fiji", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India" , videoUrl: "#" },
-    { src: fijiSanjeetKumar, title: "Mr. Sanjeet Kumar", country: "Fiji", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India" , videoUrl: "#" },
-    { src: fijiBimlaWati, title: "Mrs. Bimla Wati", country: "Fiji", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India" , videoUrl: "#" },
-    { src: fijiAmitKumar, title: "Mr. Amit Kumar", country: "Fiji", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India" , videoUrl: "#" },
-    { src: fijiKeshwanPrasad, title: "Mr. Keshwan Prasad", country: "Fiji", treatment: "Cardiac Surgery", hospital: "Max Super Speciality Hospital", location: "Noida Sec-128, India", videoUrl: "https://www.youtube.com/watch?v=kFUijCYIHAU" },
-    { src: fijiKamalPrakash, title: "Mr. Kamal Prakash Nadi", country: "Fiji", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India", videoUrl: "https://www.youtube.com/watch?v=AjRSPGuUq50" },
-    { src: fijiNarendraChandra, title: "Mr. Narendra Chandra", country: "Fiji", treatment: "Glaucoma", hospital: "The Sight Avenue", location: "Delhi, India" , videoUrl: "#" },
+    { src: fijiNitinPratap, title: "Mr. Nitin Nilesh Pratap", country: "Fiji", treatment: "Underwent Valve Replacement Surgery", hospital: "Max Super Speciality Hospital, Sector 128, Noida", location: "India" , videoUrl: "https://youtu.be/9B8U6ksHqIg?si=-V3OVT9NVlOJeTll" },
+    { src: fijiSanjeetKumar, title: "Mr. Sanjeet Kumar", country: "Fiji", treatment: "Orthopedic", hospital: "Yatharth Super Speciality Hospital, Greater Noida", location: "India" , videoUrl: "https://youtu.be/QAdC7-ZK8js?si=FLP9utwK_ebFzAEO" },
+    { src: fijiBimlaWati, title: "Mrs. Bimla Wati", country: "Fiji", treatment: "Spine Surgery", hospital: "Yatharth Super Speciality Hospital, Greater Noida", location: "India" , videoUrl: "https://youtu.be/tpSRme1ZaZU?si=zqs96AZd65dr85uy" },
+    { src: fijiAmitKumar, title: "Mr. Amit Kumar", country: "Fiji", treatment: "Stem Cell Threapy", hospital: "The Sight Avenue Eye Hospital", location: "India" , videoUrl: "https://youtube.com/shorts/WEt7FHNQkes?si=TngY_ts-7VU53-3D" },
+    { src: fijiKeshwanPrasad, title: "Mr. Keshwan Prasad", country: "Fiji", treatment: "Underwent Coronary Artery Bypass Surgery", hospital: "Max Super Speciality Hospital, Sector 128, Noida", location: "Noida Sec-128, India", videoUrl: "https://www.youtube.com/watch?v=kFUijCYIHAU" },
+    { src: fijiKamalPrakash, title: "Mr. Kamal Prakash Nadi", country: "Fiji", treatment: "Tumour in my Jaw", hospital: "Yatharth Super Speciality Hospital, Greater Noida", location: "India", videoUrl: "https://www.youtube.com/watch?v=AjRSPGuUq50" },
+    { src: fijiNarendraChandra, title: "Mr. Narendra Chandra", country: "Fiji", treatment: "Glaucoma", hospital: "The Sight Avenue , Eye Hospital", location: "Delhi, India" , videoUrl: "https://youtube.com/shorts/Pff8E-B-0II?si=HwfCvZksAQawA0jo" },
     { src: fijiPatient, title: "Mr. Devandra Kumar", country: "Fiji", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India" , videoUrl: "#" },
     { src: fijiSatishChandra, title: "Mr. Satish Chandra", country: "Fiji", treatment: "Eye", hospital: "The Sight Avenue", location: "Delhi, India" , videoUrl: "#" },
     { src: fijiSureshChand, title: "Mr. Suresh Chand", country: "Fiji", treatment: "Heart Valve Surgery", hospital: "Partner Hospital", location: "New Delhi, India", videoUrl: "https://www.youtube.com/watch?v=jMaLr0QkPZk" },
