@@ -208,7 +208,7 @@ export default function Home() {
 
       if (res.ok && data.success) {
         const message = `Hello Ekam Health Services,%0A%0A*New Enquiry from Website:*%0A- Full Name: ${formData.fullName}%0A- Country: ${formData.country}%0A- WhatsApp: ${formData.whatsapp}%0A- Treatment Needed: ${formData.treatment}%0A- Condition: ${formData.condition || "N/A"}%0A%0APlease find my medical details attached/shared.`;
-        const whatsappUrl = `https://wa.me/919990205353?text=${message}`;
+        const whatsappUrl = `https://wa.me/919999107910?text=${message}`;
         window.open(whatsappUrl, "_blank");
 
         router.push("/contact/thank-you");
@@ -218,7 +218,7 @@ export default function Home() {
     } catch (err) {
       console.error("FORM ERROR:", err);
       const message = `Hello Ekam Health Services,%0A%0A*New Enquiry from Website:*%0A- Full Name: ${formData.fullName}%0A- Country: ${formData.country}%0A- WhatsApp: ${formData.whatsapp}%0A- Treatment Needed: ${formData.treatment}%0A- Condition: ${formData.condition || "N/A"}`;
-      window.open(`https://wa.me/919990205353?text=${message}`, "_blank");
+      window.open(`https://wa.me/919999107910?text=${message}`, "_blank");
     }
 
     setLoading(false);
@@ -308,7 +308,7 @@ export default function Home() {
                     <FaArrowRight className="text-xs" />
                   </a>
                   <a
-                    href="https://wa.me/919990205353"
+                    href="https://wa.me/919999107910"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold px-7 py-3.5 rounded-full shadow-lg transition-all duration-300 hover:scale-105 inline-flex items-center gap-2.5 text-sm sm:text-base"
@@ -490,7 +490,7 @@ export default function Home() {
                 Find Your Treatment
               </Link>
               <a
-                href="tel:+919990205353"
+                href="tel:+919999107910"
                 className="bg-pink-600 hover:bg-pink-700 text-white font-bold px-7 py-3 rounded-full shadow-md hover:shadow-xl transition-all duration-300 hover:scale-105 text-sm md:text-base"
               >
                 Talk to a Care Coordinator
