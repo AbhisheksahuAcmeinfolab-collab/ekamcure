@@ -228,8 +228,8 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-300 mb-1">Call Us</h3>
-                  <a href="tel:+919990205353" className="hover:text-white transition font-semibold">
-                    +91-9990205353
+                  <a href="tel:+919999107910" className="hover:text-white transition font-semibold">
+                    +91-9999107910
                   </a>
                 </div>
               </div>
