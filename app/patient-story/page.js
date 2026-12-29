@@ -25,7 +25,7 @@ import fijiSureshChand from "../../assets/gallery/fiji/Mr. Suresh Chand.png";
 // ===== 2. MAURITIUS (9) =====
 import mauAnandKumarChinia from "../../assets/gallery/mauritius/Mr. Anand Kumar Chinia.png";
 import mauPravinBagumbur from "../../assets/gallery/mauritius/Mr. PRAVIN BAGUMBUR.png";
-import mauMarieLine from "../../assets/gallery/mauritius/Marie Line.png";
+import mauMarieLine from "../assets/gallery/mauritius/Marie Line.png";
 import mauRobinBobulal from "../../assets/gallery/mauritius/Mr. Robin Bobulal.png";
 import mauSoonitaGoorbin from "../../assets/gallery/mauritius/Ms. Soonita Goorbin.png";
 import mauPatient2 from "../../assets/gallery/mauritius/Mr. Mauritius (2).png";
