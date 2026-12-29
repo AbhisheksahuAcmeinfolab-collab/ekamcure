@@ -79,7 +79,7 @@ const GALLERY_DATA = {
   mauritius: [
     { src: mauAnandKumarChinia, title: "Mr. Anand Kumar Chinia", country: "Mauritius", treatment: "Minimally Invasive Bypass Surgery", hospital: "Max Super Speciality Hospital, Sector 128, Noida", location: "India" , videoUrl: "#" },
     { src: mauPravinBagumbur, title: "Mr. Pravin Bagumbur", country: "Mauritius", treatment: "Minimal Invasive Cardiac Surgery", hospital: "Max Super Speciality Hospital, Sector 128, Noida", location: "India", videoUrl: "https://www.youtube.com/watch?v=YVseF9wkpao" },
-    { src: mauPravinBagumbur, title: "Mrs. Marie Line", country: "Mauritius", treatment: "Knee Replacement", hospital: "Max Super Speciality Hospital, Sector 128, Noida", location: "India", videoUrl: "https://youtu.be/22At_3bi8q8?si=PeAnw661WIVYfn4t" },
+    { src: mauMarieLine, title: "Mrs. Marie Line", country: "Mauritius", treatment: "Knee Replacement", hospital: "Max Super Speciality Hospital, Sector 128, Noida", location: "India", videoUrl: "https://youtu.be/22At_3bi8q8?si=PeAnw661WIVYfn4t" },
     { src: mauRobinBobulal, title: "Mr. Robin Bobulal", country: "Mauritius", treatment: "Cornea Transplant", hospital: "The Sight Avenue , Eye Hospital", location: "India" , videoUrl: "https://youtu.be/9WgEyTjjj3Q?si=o2hDqfwK00hjJIV6" },
     { src: mauSoonitaGoorbin, title: "Ms. Soonita Goorbin", country: "Mauritius", treatment: "Heart Treatment", hospital: "Max Super Speciality Hospital, Sector 128, Noida", location: "India" , videoUrl: "https://youtu.be/YCJe0xCKQ5E?si=K9xiYf7x1hGaMeVS" },
     { src: mauPatient2, title: "Mr. Dwijesh Singh", country: "Mauritius", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India" , videoUrl: "#"},
