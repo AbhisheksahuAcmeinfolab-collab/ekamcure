@@ -28,6 +28,11 @@ import pic16 from "../assets/gallery/mauritius/Mr. Anand Kumar Chinia.png";
 import pic17 from "../assets/gallery/zimbabwe/Master Kyire.png";
 import pic18 from "../assets/gallery/otherinternationalpatient/Bangladesh Patient.png";
 import pic19 from "../assets/gallery/mauritius/Mr. PRAVIN BAGUMBUR.png";
+import fijiSanjeetKumar from "../../assets/gallery/fiji/Mr. Sanjeet Kumar.png";
+import fijiBimlaWati from "../../assets/gallery/fiji/Mrs. Bimla Wati.png";
+import mauAziimRamzan from "../../assets/gallery/mauritius/Mr. Aziim Ramzan.png";
+import mauMarieLine from "../../assets/gallery/mauritius/Marie Line.png";
+import zimEstherMazando from "../../assets/gallery/zimbabwe/Mr. Esther Mazando.png";
 
 import "swiper/css";
 import "swiper/css/navigation";
@@ -111,6 +116,56 @@ const specialties = [
 ];
 
 const patients = [
+  {
+    name: "Mr. Sanjeet Kumar",
+    country: "Fiji",
+    treatment: "Orthopedic",
+    hospital: "Yatharth Super Speciality Hospital, Greater Noida",
+    location: "India",
+    media: fijiSanjeetKumar,
+    type: "image",
+  },
+
+  {
+    name: "Mr. Aziim Ramzan",
+    country: "Fiji",
+    treatment: "Elbow Surgery",
+    hospital: "Max Super Speciality Hospital, Sector 128, Noida",
+    location: "Noida, India",
+    media: mauAziimRamzan,
+    type: "image",
+  },
+
+  {
+    name: "Mrs. Bimla Wati",
+    country: "Fiji",
+    treatment: "Underwent Valve Replacement Surgery",
+    hospital: "Max Super Speciality Hospital",
+    location: "Sector 128, Noida, India",
+    media: fijiBimlaWati,
+    type: "image",
+  },
+
+  {
+    name: "Mrs. Marie Line",
+    country: "Mauritius",
+    treatment: "Knee Replacement",
+    hospital: "Max Super Speciality Hospital",
+    location: "Sector 128, Noida, India",
+    media: mauMarieLine,
+    type: "image",
+  },
+
+  {
+    name: "Mr. Esther Mazando",
+    country: "Zimbabwe",
+    treatment: "Gallbladder Stone Surgery",
+    hospital: "Yatharth Super Speciality Hospital, Greater Noida",
+    location: "India",
+    media: zimEstherMazando,
+    type: "image",
+  },
+  
   {
     name: "Mr. Nitin Nilesh Pratap",
     country: "Fiji",
