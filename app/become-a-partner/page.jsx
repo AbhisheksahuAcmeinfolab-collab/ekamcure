@@ -95,7 +95,7 @@ export default function BecomeAPartnerPage() {
                   Become a partner
                 </a>
                 <a
-                  href="https://wa.me/919990205353"
+                  href="https://wa.me/919999107910"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-7 py-3.5 rounded-full bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold text-base shadow-lg shadow-emerald-500/25 transition-all duration-300 hover:scale-105 active:scale-95 flex items-center gap-2"
@@ -530,7 +530,7 @@ export default function BecomeAPartnerPage() {
 
               const whatsappMessage = `Hello Ekam Team,\n\nI want to apply to become an Ekam Partner.\n\n*Name:* ${name}\n*Country:* ${country}\n*WhatsApp:* ${phone}\n*Email:* ${email}\n*Partner Type:* ${partnerType}\n*Organisation:* ${org || "N/A"}\n*Message:* ${msg || "N/A"}`;
               
-              const encodedUrl = `https://wa.me/919990205353?text=${encodeURIComponent(whatsappMessage)}`;
+              const encodedUrl = `https://wa.me/919999107910?text=${encodeURIComponent(whatsappMessage)}`;
               window.open(encodedUrl, "_blank");
               
               alert("Application submitted! Opening WhatsApp to send your application details.");
