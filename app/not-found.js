@@ -51,7 +51,7 @@ export default function NotFound() {
       formData.treatment
     )}%0A- Condition: ${encodeURIComponent(formData.condition || "N/A")}`;
 
-    const whatsappUrl = `https://wa.me/919990205353?text=${whatsappMessage}`;
+    const whatsappUrl = `https://wa.me/919999107910?text=${whatsappMessage}`;
 
     try {
       const formDataToSend = new FormData();
