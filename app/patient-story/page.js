@@ -25,6 +25,7 @@ import fijiSureshChand from "../../assets/gallery/fiji/Mr. Suresh Chand.png";
 // ===== 2. MAURITIUS (9) =====
 import mauAnandKumarChinia from "../../assets/gallery/mauritius/Mr. Anand Kumar Chinia.png";
 import mauPravinBagumbur from "../../assets/gallery/mauritius/Mr. PRAVIN BAGUMBUR.png";
+import mauMarieLine from "../../assets/gallery/mauritius/Marie Line.png";
 import mauRobinBobulal from "../../assets/gallery/mauritius/Mr. Robin Bobulal.png";
 import mauSoonitaGoorbin from "../../assets/gallery/mauritius/Ms. Soonita Goorbin.png";
 import mauPatient2 from "../../assets/gallery/mauritius/Mr. Mauritius (2).png";
@@ -68,6 +69,7 @@ const PATIENTS = [
   // Mauritius
   { name: "Mr. Anand Kumar Chinia", country: "Mauritius", treatment: "Minimally Invasive Bypass Surgery", hospital: "Max Super Speciality Hospital, Sector 128, Noida", location: "India", media: mauAnandKumarChinia , videoUrl: "#" },
   { name: "Mr. Pravin Bagumbur", country: "Mauritius", treatment: "Minimal Invasive Cardiac Surgery", hospital: "Max Super Speciality Hospital, Sector 128, Noida", location: "India", media: mauPravinBagumbur, videoUrl: "https://www.youtube.com/watch?v=YVseF9wkpao" },
+  { name: "Mrs. Marie Line", country: "Mauritius", treatment: "Knee Replacement", hospital: "Max Super Speciality Hospital, Sector 128, Noida", location: "India", media: mauMarieLine, videoUrl: "https://youtu.be/22At_3bi8q8?si=PeAnw661WIVYfn4t" },
   { name: "Mr. Robin Bobulal", country: "Mauritius", treatment: "Cornea Transplant", hospital: "The Sight Avenue , Eye Hospital", location: "India", media: mauRobinBobulal , videoUrl: "https://youtu.be/9WgEyTjjj3Q?si=9fAQslglr-vXdHnG" },
   { name: "Ms. Soonita Goorbin", country: "Mauritius", treatment: "Heart Treatment", hospital: "Max Super Speciality Hospital, Sector 128, Noida", location: "India", media: mauSoonitaGoorbin , videoUrl: "https://youtu.be/YCJe0xCKQ5E?si=K9xiYf7x1hGaMeVS" },
   { name: "Mr Dwijesh Singh", country: "Mauritius", treatment: "Specialized Care", hospital: "Partner Hospital", location: "India", media: mauPatient2 , videoUrl: "#" },
