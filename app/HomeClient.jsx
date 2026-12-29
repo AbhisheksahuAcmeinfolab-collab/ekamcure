@@ -28,11 +28,11 @@ import pic16 from "../assets/gallery/mauritius/Mr. Anand Kumar Chinia.png";
 import pic17 from "../assets/gallery/zimbabwe/Master Kyire.png";
 import pic18 from "../assets/gallery/otherinternationalpatient/Bangladesh Patient.png";
 import pic19 from "../assets/gallery/mauritius/Mr. PRAVIN BAGUMBUR.png";
-import fijiSanjeetKumar from "../../assets/gallery/fiji/Mr. Sanjeet Kumar.png";
-import fijiBimlaWati from "../../assets/gallery/fiji/Mrs. Bimla Wati.png";
-import mauAziimRamzan from "../../assets/gallery/mauritius/Mr. Aziim Ramzan.png";
-import mauMarieLine from "../../assets/gallery/mauritius/Marie Line.png";
-import zimEstherMazando from "../../assets/gallery/zimbabwe/Mr. Esther Mazando.png";
+import fijiSanjeetKumar from "../assets/gallery/fiji/Mr. Sanjeet Kumar.png";
+import fijiBimlaWati from "../assets/gallery/fiji/Mrs. Bimla Wati.png";
+import mauAziimRamzan from "../assets/gallery/mauritius/Mr. Aziim Ramzan.png";
+import mauMarieLine from "../assets/gallery/mauritius/Marie Line.png";
+import zimEstherMazando from "../assets/gallery/zimbabwe/Mr. Esther Mazando.png";
 
 import "swiper/css";
 import "swiper/css/navigation";
